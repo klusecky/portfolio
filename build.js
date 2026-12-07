@@ -18,7 +18,6 @@ const path = require('path');
 
 const ROOT = __dirname;
 const SITE = 'https://www.chruslicki.com';
-const SRC = path.join(ROOT, 'src', 'template.html');
 
 const URLS = { en: `${SITE}/`, pl: `${SITE}/pl/` };
 const OG_IMAGE = `${SITE}/images/portrait2.jpg`;
@@ -243,13 +242,14 @@ function buildStructuredData(lang) {
   };
 }
 
-function buildHead(lang) {
+function buildHead(lang, target) {
   const cfg = LANGS[lang];
   const ld = JSON.stringify(buildStructuredData(lang), null, 2);
 
   return `<title>${esc(cfg.title)}</title>
 <meta name="description" content="${esc(cfg.description)}">
-<link rel="canonical" href="${URLS[lang]}">
+${target.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="canonical" href="${URLS[lang]}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <link rel="alternate" hreflang="en" href="${URLS.en}">
 <link rel="alternate" hreflang="pl" href="${URLS.pl}">
@@ -278,10 +278,9 @@ ${ld}
 
 /* ---------- build ---------- */
 
-function build(lang) {
+function build(lang, target) {
   const cfg = LANGS[lang];
-  const other = lang === 'en' ? 'pl' : 'en';
-  const template = fs.readFileSync(SRC, 'utf8');
+  const template = fs.readFileSync(path.join(ROOT, target.template), 'utf8');
   let html = template;
 
   // Expected counts come from the template so a missing translation fails the build.
@@ -330,12 +329,12 @@ function build(lang) {
   const ldStart = html.indexOf('application/ld+json');
   const headEnd = html.indexOf('</script>', ldStart) + '</script>'.length;
   if (headStart === -1 || ldStart === -1) throw new Error('Could not locate the head block to replace');
-  html = html.slice(0, headStart) + buildHead(lang) + html.slice(headEnd);
+  html = html.slice(0, headStart) + buildHead(lang, target) + html.slice(headEnd);
 
   // The language switch becomes a real link between the two URLs.
   html = html.replace(
     /<button class="lang-toggle" id="lang-toggle"[^>]*>[^<]*<\/button>/,
-    `<a class="lang-toggle" id="lang-toggle" href="${cfg.toggleHref}" hreflang="${cfg.toggleLang}" aria-label="${esc(cfg.toggleAria)}">${cfg.toggleLabel}</a>`
+    `<a class="lang-toggle" id="lang-toggle" href="${target.base}${cfg.toggleHref}" hreflang="${cfg.toggleLang}" aria-label="${esc(cfg.toggleAria)}">${cfg.toggleLabel}</a>`
   );
 
   // Strip the runtime i18n switcher and bake the form messages for this language.
@@ -355,12 +354,13 @@ function build(lang) {
   if (/currentLang/.test(html)) throw new Error('Leftover currentLang reference in output');
   if (/<!-- \/?(en|pl)-only -->/.test(html)) throw new Error('Unbalanced language-only block in template');
 
-  const outFile = path.join(ROOT, ...cfg.outPath);
+  const outParts = [...target.outDir, ...cfg.outPath];
+  const outFile = path.join(ROOT, ...outParts);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, html, 'utf8');
 
   const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
-  console.log(`  ${cfg.outPath.join('/')}  ${cfg.htmlLang.padEnd(5)}  ${kb} KB  (${expected.text + expected.html} strings)`);
+  console.log(`  ${outParts.join('/').padEnd(16)} ${cfg.htmlLang.padEnd(5)}  ${kb} KB  (${expected.text + expected.html} strings)`);
 }
 
 function buildSitemap() {
@@ -385,8 +385,17 @@ ${entry('pl')}
   console.log('  sitemap.xml');
 }
 
+// The draft is a redesign under review at /v2/ - noindexed, and skipped if its template is absent.
+const TARGETS = [
+  { template: 'src/template.html', base: '', outDir: [], noindex: false },
+  { template: 'src/template-v2.html', base: '/v2', outDir: ['v2'], noindex: true }
+];
+
 console.log('Building chruslicki.com');
-build('en');
-build('pl');
+for (const target of TARGETS) {
+  if (!fs.existsSync(path.join(ROOT, target.template))) continue;
+  build('en', target);
+  build('pl', target);
+}
 buildSitemap();
 console.log('Done.');

@@ -160,7 +160,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#EDF0F1;
@@ -188,8 +188,8 @@
   *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
   html{ background:var(--paper); color-scheme:light; scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body{
-    font-family:'Bricolage Grotesque', system-ui, sans-serif;
-    font-optical-sizing:auto;
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+    letter-spacing:-.012em;
     font-size:17px; line-height:1.6;
     color:var(--ink);
     -webkit-font-smoothing:antialiased;
@@ -204,11 +204,11 @@
   section[id], .about[id]{ scroll-margin-top:96px; }
   .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
-  h1, h2, h3{ font-weight:700; letter-spacing:-.015em; line-height:1.1; }
+  h1, h2, h3{ font-weight:600; letter-spacing:-.015em; line-height:1.1; }
   .sec-title{
     font-size:clamp(38px, 5.2vw, 68px);
-    font-weight:740; font-stretch:80%;
-    letter-spacing:-.022em; line-height:.98;
+    font-weight:600;
+    letter-spacing:-.045em; line-height:.98;
   }
   .sec-head{
     display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
@@ -283,9 +283,21 @@
     gap:clamp(32px, 5vw, 72px); align-items:center;
   }
   .hero h1{
-    font-size:clamp(56px, 8vw, 124px);
-    font-weight:780; font-stretch:76%;
-    letter-spacing:-.032em; line-height:.9;
+    display:grid;
+    font-size:clamp(44px, 6vw, 84px);
+    font-weight:600;
+    letter-spacing:-.05em; line-height:.98;
+  }
+  .ver{ grid-area:1 / 1; display:block; transition:transform .9s cubic-bezier(.2,.85,.25,1), opacity .5s ease, filter .5s ease; }
+  .ver.below{ transform:translateY(55%); opacity:0; filter:blur(12px); }
+  .ver.above{ transform:translateY(-55%); opacity:0; filter:blur(12px); }
+  .ver.instant{ transition:none; }
+  .hero-copy{
+    --x:0;
+    opacity:calc(1 - var(--x) * 1.2);
+    transform:translateY(calc(var(--x) * -80px)) scale(calc(1 - var(--x) * .06));
+    filter:blur(calc(var(--x) * 10px));
+    transform-origin:left center;
   }
   .hero-lede{ margin-top:30px; font-size:clamp(18px, 1.55vw, 21px); line-height:1.5; color:var(--ink-2); max-width:32ch; }
   .hero-where{ margin-top:16px; display:flex; align-items:center; gap:8px; font-size:15px; color:var(--ink-3); }
@@ -379,9 +391,9 @@
   }
   .clients-label{ font-size:14.5px; color:var(--ink-3); }
   .clients ul{ list-style:none; display:flex; flex-wrap:wrap; gap:8px 36px; }
-  .clients li{ font-size:clamp(18px, 1.7vw, 22px); font-weight:700; font-stretch:86%; letter-spacing:-.01em; }
+  .clients li{ font-size:clamp(18px, 1.7vw, 22px); font-weight:600; letter-spacing:-.01em; }
   .clients-stat{ margin-left:auto; font-size:14.5px; color:var(--ink-2); }
-  .clients-stat strong{ font-weight:700; color:var(--ink); }
+  .clients-stat strong{ font-weight:600; color:var(--ink); }
 
   /* ---------- Cinema panels ---------- */
   .cinema{ --g:0; padding:0 calc((1 - var(--g)) * var(--gutter)); }
@@ -399,7 +411,7 @@
 
   /* ---------- Work ---------- */
   .cat + .cat{ margin-top:72px; }
-  .cat-title{ margin-bottom:22px; font-size:clamp(22px, 2.2vw, 28px); font-weight:700; font-stretch:88%; }
+  .cat-title{ margin-bottom:22px; font-size:clamp(22px, 2.2vw, 28px); font-weight:600; }
   .row{ display:grid; gap:22px; }
   .row-2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .row-3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
@@ -432,7 +444,7 @@
   .is-feature .chip-views{ left:14px; }
   .is-feature .chip-dur{ right:14px; }
   .work-over{ position:absolute; z-index:2; left:24px; right:24px; bottom:22px; }
-  .is-feature .work-title{ margin:0; font-size:clamp(20px, 2.1vw, 28px); font-weight:700; font-stretch:88%; line-height:1.12; color:#fff; text-wrap:balance; }
+  .is-feature .work-title{ margin:0; font-size:clamp(20px, 2.1vw, 28px); font-weight:600; line-height:1.12; color:#fff; text-wrap:balance; }
   .is-feature .work-chan{ color:rgba(255,255,255,.7); }
   .ig-card .work-thumb{ aspect-ratio:4/5; }
 
@@ -443,10 +455,10 @@
   .step-n{
     position:relative; display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
     background:var(--paper); border:1px solid var(--line-2);
-    font-weight:700; font-size:15px; font-variant-numeric:tabular-nums;
+    font-weight:600; font-size:15px; font-variant-numeric:tabular-nums;
   }
   .step:last-child .step-n{ background:var(--ink); border-color:var(--ink); color:#fff; }
-  .step h3{ margin-top:22px; font-size:19px; font-stretch:90%; }
+  .step h3{ margin-top:22px; font-size:19px; }
   .step p{ margin-top:8px; font-size:15px; line-height:1.55; color:var(--ink-2); }
   .promises{ margin-top:64px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
   .promise{ display:flex; align-items:flex-start; gap:16px; padding:26px 28px; border-radius:18px; background:var(--surface); border:1px solid var(--line); }
@@ -461,15 +473,15 @@
     background:var(--ink); color:#fff;
   }
   .trial .trial-num{ margin:0; max-width:none;
-    font-size:clamp(64px, 8vw, 108px); font-weight:780; font-stretch:76%;
-    line-height:.85; letter-spacing:-.03em; color:var(--teal);
+    font-size:clamp(64px, 8vw, 108px); font-weight:600;
+    line-height:.85; letter-spacing:-.045em; color:var(--teal);
     font-variant-numeric:tabular-nums;
   }
-  .trial h3{ font-size:clamp(22px, 2.2vw, 28px); font-stretch:88%; }
+  .trial h3{ font-size:clamp(22px, 2.2vw, 28px); }
   .trial p{ margin-top:8px; max-width:58ch; font-size:16px; color:rgba(255,255,255,.74); }
   .prices{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
   .price{ padding:36px 40px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
-  .price h3{ font-size:26px; font-weight:720; font-stretch:84%; }
+  .price h3{ font-size:26px; font-weight:600; }
   .price-sub{ margin-top:6px; font-size:15px; color:var(--ink-2); }
   .price ul{ list-style:none; margin-top:24px; }
   .price li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 0; border-top:1px solid var(--line); }
@@ -479,14 +491,14 @@
     margin-top:24px; padding:32px 40px; border-radius:24px; border:1px solid var(--line);
     display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px 32px;
   }
-  .extra strong{ display:block; font-size:24px; font-weight:720; font-stretch:84%; color:var(--teal-deep); font-variant-numeric:tabular-nums; }
+  .extra strong{ display:block; font-size:24px; font-weight:600; color:var(--teal-deep); font-variant-numeric:tabular-nums; }
   .extra span{ display:block; margin-top:4px; font-size:14.5px; line-height:1.45; color:var(--ink-2); }
 
   /* ---------- Testimonial + about ---------- */
   .quote{ max-width:980px; }
   .quote blockquote p{
-    font-size:clamp(28px, 3.6vw, 48px); font-weight:600; font-stretch:88%;
-    line-height:1.16; letter-spacing:-.015em; text-wrap:balance;
+    font-size:clamp(28px, 3.6vw, 48px); font-weight:600;
+    line-height:1.12; letter-spacing:-.04em; text-wrap:balance;
   }
   .quote figcaption{ margin-top:28px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; font-size:16px; }
   .quote figcaption a{ font-weight:650; text-decoration:none; border-bottom:1px solid var(--cine-line); }
@@ -497,7 +509,7 @@
     display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 24px;
   }
   .retention strong{
-    font-size:clamp(52px, 6vw, 84px); font-weight:760; font-stretch:76%; line-height:1;
+    font-size:clamp(52px, 6vw, 84px); font-weight:600; line-height:1;
     color:var(--teal); font-variant-numeric:tabular-nums;
   }
   .retention span{ max-width:28ch; font-size:16px; color:var(--cine-dim); }
@@ -516,7 +528,7 @@
   .about-copy .sec-title{ margin-bottom:32px; }
   .about-copy p{ max-width:52ch; font-size:clamp(18px, 1.5vw, 20px); line-height:1.55; }
   .about-copy p + p{ margin-top:20px; }
-  .about-copy strong{ font-weight:700; color:var(--teal); }
+  .about-copy strong{ font-weight:600; color:var(--teal); }
   .tools{ list-style:none; margin-top:36px; display:flex; flex-wrap:wrap; gap:8px; }
   .tools li{ padding:8px 14px; border-radius:100px; border:1px solid var(--cine-line); font-size:14px; color:var(--cine-dim); }
 
@@ -541,7 +553,7 @@
   .faq-list details p{ max-width:62ch; padding:0 0 26px; color:var(--ink-2); }
   .ask{ position:sticky; top:110px; padding:32px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
   .ask img{ width:56px; height:56px; border-radius:50%; object-fit:cover; }
-  .ask h3{ margin-top:20px; font-size:24px; font-weight:720; font-stretch:86%; }
+  .ask h3{ margin-top:20px; font-size:24px; font-weight:600; }
   .ask p{ margin-top:8px; font-size:15.5px; color:var(--ink-2); }
   .ask .btn{ margin-top:24px; }
 
@@ -549,8 +561,8 @@
   .contact{ padding:128px 0 112px; }
   .contact-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(40px, 6vw, 96px); align-items:start; }
   .contact h2{
-    font-size:clamp(44px, 6.2vw, 92px); font-weight:780; font-stretch:76%;
-    letter-spacing:-.03em; line-height:.92; text-wrap:balance;
+    font-size:clamp(44px, 6.2vw, 92px); font-weight:600;
+    letter-spacing:-.045em; line-height:.92; text-wrap:balance;
   }
   .contact-intro p{ margin-top:28px; max-width:44ch; color:var(--ink-2); }
   .form{ display:grid; gap:18px; padding:36px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
@@ -577,8 +589,8 @@
     display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px;
   }
   .runtime-tc{
-    font-size:clamp(76px, 15vw, 210px); font-weight:780; font-stretch:75%;
-    letter-spacing:-.035em; line-height:.85; font-variant-numeric:tabular-nums;
+    font-size:clamp(76px, 15vw, 210px); font-weight:600;
+    letter-spacing:-.045em; line-height:.85; font-variant-numeric:tabular-nums;
   }
   .runtime-label{ max-width:16ch; font-size:17px; color:var(--ink-2); }
   .foot-row{ margin-top:56px; display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:14px; color:var(--ink-3); }
@@ -624,16 +636,50 @@
 
   /* ---------- Page-load sequence (the one orchestrated entrance) ---------- */
   @media (prefers-reduced-motion: no-preference){
-    .hero h1, .hero-lede, .hero-where, .hero-actions, .viewer, .timeline{ animation:rise .9s var(--ease) both; }
+    .hero-lede, .hero-where, .hero-actions, .viewer, .timeline{ animation:rise .9s var(--ease) both; }
     .hero-lede{ animation-delay:.08s; }
     .hero-where{ animation-delay:.12s; }
     .hero-actions{ animation-delay:.16s; }
     .viewer{ animation-delay:.22s; }
     .timeline{ animation-delay:.34s; }
   }
+  /* ---------- Scroll-driven reveals ---------- */
+  [data-reveal], [data-words]{ --t:1; }
+  [data-reveal]{
+    opacity:calc(.15 + var(--t) * .85);
+    transform:translateY(calc((1 - var(--t)) * 56px)) scale(calc(.97 + var(--t) * .03));
+    filter:blur(calc((1 - var(--t)) * 14px));
+  }
+  .w{ display:inline-block; }
+  [data-words="rise"] .w{
+    --l:clamp(0, calc(var(--t) * var(--span, 1) - var(--i) * .14), 1);
+    opacity:var(--l);
+    transform:translateY(calc((1 - var(--l)) * .55em)) scale(calc(.92 + var(--l) * .08));
+    filter:blur(calc((1 - var(--l)) * 12px));
+    transform-origin:left bottom;
+  }
+  [data-words="dim"] .w{
+    --l:clamp(0, calc(var(--t) * var(--span, 1) - var(--i)), 1);
+    opacity:calc(.18 + var(--l) * .82);
+  }
+  .hero h1 .w{ animation:word-in 1s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.1s + var(--i) * 70ms); }
+  @keyframes word-in{ from{ opacity:0; transform:translateY(.5em) scale(.92); filter:blur(12px); } }
+
+  /* ---------- Cursor bubble over films ---------- */
+  .bubble{
+    position:fixed; left:0; top:0; z-index:55; pointer-events:none;
+    display:grid; place-items:center; width:96px; height:96px; margin:-48px 0 0 -48px; border-radius:50%;
+    background:#fff; color:var(--ink); font-size:15px; font-weight:600;
+    box-shadow:0 18px 40px -14px rgba(0,0,0,.45);
+    transform:translate3d(-200px,-200px,0) scale(0);
+    will-change:transform;
+  }
+  .has-bubble .work-card, .has-bubble .ig-card{ cursor:none; }
+
   @keyframes rise{ from{ opacity:0; transform:translateY(18px); } }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
+    .hero h1 .w{ animation:none; }
     *, *::before, *::after{ transition-duration:.01ms !important; }
   }
 
@@ -736,7 +782,11 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1>Cięcia, które<br>robią różnicę.</h1>
+        <h1>
+          <span class="ver">Cięcia, które robią różnicę.</span>
+          <span class="ver below" aria-hidden="true">Od surowego materiału do gotowej historii.</span>
+          <span class="ver below" aria-hidden="true">Montuję zdalnie, z Wielkiej Brytanii.</span>
+        </h1>
         <p class="hero-lede">Montażysta tworzący dłuższe formy dla YouTube i Instagrama - od surowego materiału do gotowej, wciągającej opowieści.</p>
         <p class="hero-where">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -776,7 +826,7 @@
       <p class="tl-caption">Każdy klip na tej osi to film, który zmontowałem. Przeciągnij po niej albo kliknij klip, żeby go podejrzeć.</p>
     </div>
 
-    <div class="clients">
+    <div class="clients" data-reveal>
       <p class="clients-label">Montowałem dla</p>
       <ul>
         <li>Podróże Busem Przez Świat</li>
@@ -792,14 +842,14 @@
   <div class="cinema-inner">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title">Wybrane projekty</h2>
-        <p>Realizacje z ostatnich lat - długie formy na YouTube, tutoriale, współprace turystyczne, eseje gamingowe i krótkie treści na Instagramie.</p>
+        <h2 class="sec-title" data-words="rise">Wybrane projekty</h2>
+        <p data-reveal>Realizacje z ostatnich lat - długie formy na YouTube, tutoriale, współprace turystyczne, eseje gamingowe i krótkie treści na Instagramie.</p>
       </div>
 
       <div class="cat">
-        <h3 class="cat-title">Współprace turystyczne</h3>
+        <h3 class="cat-title" data-words="rise">Współprace turystyczne</h3>
         <div class="row row-2">
-          <a class="work-card is-feature" href="https://youtu.be/f60s08255iA" target="_blank" rel="noopener" data-yt="f60s08255iA" data-dur="26:11">
+          <a data-reveal class="work-card is-feature" href="https://youtu.be/f60s08255iA" target="_blank" rel="noopener" data-yt="f60s08255iA" data-dur="26:11">
             <span class="work-thumb">
               <img src="https://i.ytimg.com/vi/f60s08255iA/hqdefault.jpg" alt="" loading="lazy">
               <span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>225K</span>
@@ -807,7 +857,7 @@
               <span class="work-over"><span class="work-title">Gdzie na wakacje w Polsce? 5 sprawdzonych miejsc z dala od ludzi</span><span class="work-chan">YouTube</span></span>
             </span>
           </a>
-          <a class="work-card is-feature" href="https://youtu.be/_4aNcOieu6s" target="_blank" rel="noopener" data-yt="_4aNcOieu6s" data-dur="17:33">
+          <a data-reveal class="work-card is-feature" href="https://youtu.be/_4aNcOieu6s" target="_blank" rel="noopener" data-yt="_4aNcOieu6s" data-dur="17:33">
             <span class="work-thumb">
               <img src="https://i.ytimg.com/vi/_4aNcOieu6s/hqdefault.jpg" alt="" loading="lazy">
               <span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>135K</span>
@@ -819,17 +869,17 @@
       </div>
 
       <div class="cat">
-        <h3 class="cat-title">Seria podróżnicza - vlogi z Kenii</h3>
+        <h3 class="cat-title" data-words="rise">Seria podróżnicza - vlogi z Kenii</h3>
         <div class="row row-3">
-          <a class="work-card" href="https://youtu.be/q4ixncPZXAc" target="_blank" rel="noopener" data-yt="q4ixncPZXAc" data-dur="26:05">
+          <a data-reveal class="work-card" href="https://youtu.be/q4ixncPZXAc" target="_blank" rel="noopener" data-yt="q4ixncPZXAc" data-dur="26:05">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/q4ixncPZXAc/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>59K</span><span class="chip chip-dur">26:05</span></span>
             <span class="work-title">Szpital, łapówki, zepsute hamulce: co nas spotkało w Afryce?</span><span class="work-chan">YouTube</span>
           </a>
-          <a class="work-card" href="https://youtu.be/SdUdk4R4wNQ" target="_blank" rel="noopener" data-yt="SdUdk4R4wNQ" data-dur="20:48">
+          <a data-reveal class="work-card" href="https://youtu.be/SdUdk4R4wNQ" target="_blank" rel="noopener" data-yt="SdUdk4R4wNQ" data-dur="20:48">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/SdUdk4R4wNQ/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>38K</span><span class="chip chip-dur">20:48</span></span>
             <span class="work-title">Jak NAPRAWDĘ żyją dzisiaj Masajowie? Bez prądu i wody w XXI wieku</span><span class="work-chan">YouTube</span>
           </a>
-          <a class="work-card" href="https://youtu.be/Wy-UjreUm4c" target="_blank" rel="noopener" data-yt="Wy-UjreUm4c" data-dur="18:47">
+          <a data-reveal class="work-card" href="https://youtu.be/Wy-UjreUm4c" target="_blank" rel="noopener" data-yt="Wy-UjreUm4c" data-dur="18:47">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/Wy-UjreUm4c/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>52K</span><span class="chip chip-dur">18:47</span></span>
             <span class="work-title">Afryka za 15$ czy za 1500 zł? Dwa zupełnie różne światy [Kenia]</span><span class="work-chan">YouTube</span>
           </a>
@@ -837,17 +887,17 @@
       </div>
 
       <div class="cat">
-        <h3 class="cat-title">Lifestyle - seria Busy on the Farm</h3>
+        <h3 class="cat-title" data-words="rise">Lifestyle - seria Busy on the Farm</h3>
         <div class="row row-3">
-          <a class="work-card" href="https://youtu.be/AznsrqcEAxk" target="_blank" rel="noopener" data-yt="AznsrqcEAxk" data-dur="22:27">
+          <a data-reveal class="work-card" href="https://youtu.be/AznsrqcEAxk" target="_blank" rel="noopener" data-yt="AznsrqcEAxk" data-dur="22:27">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/AznsrqcEAxk/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>59K</span><span class="chip chip-dur">22:27</span></span>
             <span class="work-title">Budujemy meble ogrodowe z palet</span><span class="work-chan">YouTube</span>
           </a>
-          <a class="work-card" href="https://youtu.be/B1dNN_OwBQg" target="_blank" rel="noopener" data-yt="B1dNN_OwBQg" data-dur="27:32">
+          <a data-reveal class="work-card" href="https://youtu.be/B1dNN_OwBQg" target="_blank" rel="noopener" data-yt="B1dNN_OwBQg" data-dur="27:32">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/B1dNN_OwBQg/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>79K</span><span class="chip chip-dur">27:32</span></span>
             <span class="work-title">3 tygodnie poza domem i mamy nowe kurczaki</span><span class="work-chan">YouTube</span>
           </a>
-          <a class="work-card" href="https://youtu.be/u_uD355-sUU" target="_blank" rel="noopener" data-yt="u_uD355-sUU" data-dur="23:58">
+          <a data-reveal class="work-card" href="https://youtu.be/u_uD355-sUU" target="_blank" rel="noopener" data-yt="u_uD355-sUU" data-dur="23:58">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/u_uD355-sUU/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>50K</span><span class="chip chip-dur">23:58</span></span>
             <span class="work-title">Czy damy radę z hodowlą kaczek? Zaczynamy!</span><span class="work-chan">YouTube</span>
           </a>
@@ -855,17 +905,17 @@
       </div>
 
       <div class="cat">
-        <h3 class="cat-title">Tutoriale</h3>
+        <h3 class="cat-title" data-words="rise">Tutoriale</h3>
         <div class="row row-3">
-          <a class="work-card" href="https://www.youtube.com/watch?v=5qFMykDqqKE" target="_blank" rel="noopener" data-yt="5qFMykDqqKE" data-dur="24:38">
+          <a data-reveal class="work-card" href="https://www.youtube.com/watch?v=5qFMykDqqKE" target="_blank" rel="noopener" data-yt="5qFMykDqqKE" data-dur="24:38">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/5qFMykDqqKE/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>72K</span><span class="chip chip-dur">24:38</span></span>
             <span class="work-title">Czy AI zorganizuje lepszą podróż niż my?</span><span class="work-chan">Busem Przez Świat</span>
           </a>
-          <a class="work-card" href="https://www.youtube.com/watch?v=BSqunKScFaE" target="_blank" rel="noopener" data-yt="BSqunKScFaE" data-dur="13:20">
+          <a data-reveal class="work-card" href="https://www.youtube.com/watch?v=BSqunKScFaE" target="_blank" rel="noopener" data-yt="BSqunKScFaE" data-dur="13:20">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/BSqunKScFaE/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>11K</span><span class="chip chip-dur">13:20</span></span>
             <span class="work-title">5 sposobów na lepsze zdjęcia krajobrazowe // Paweł Jagiełło</span><span class="work-chan">Projekt Fotografia</span>
           </a>
-          <a class="work-card" href="https://www.youtube.com/watch?v=Am6HJBqY0XI" target="_blank" rel="noopener" data-yt="Am6HJBqY0XI" data-dur="8:32">
+          <a data-reveal class="work-card" href="https://www.youtube.com/watch?v=Am6HJBqY0XI" target="_blank" rel="noopener" data-yt="Am6HJBqY0XI" data-dur="8:32">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/Am6HJBqY0XI/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>7.4K</span><span class="chip chip-dur">8:32</span></span>
             <span class="work-title">Jak stworzyć portret z naturalną emocją? // Aleksandra Zaborowska</span><span class="work-chan">Projekt Fotografia</span>
           </a>
@@ -873,13 +923,13 @@
       </div>
 
       <div class="cat">
-        <h3 class="cat-title">Gamingowe eseje</h3>
+        <h3 class="cat-title" data-words="rise">Gamingowe eseje</h3>
         <div class="row row-2">
-          <a class="work-card" href="https://youtu.be/rnwim2Z2P-g" target="_blank" rel="noopener" data-yt="rnwim2Z2P-g" data-dur="13:01">
+          <a data-reveal class="work-card" href="https://youtu.be/rnwim2Z2P-g" target="_blank" rel="noopener" data-yt="rnwim2Z2P-g" data-dur="13:01">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/rnwim2Z2P-g/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>235</span><span class="chip chip-dur">13:01</span></span>
             <span class="work-title">Dlaczego kochamy umierać w grach?</span><span class="work-chan">Irovain</span>
           </a>
-          <a class="work-card" href="https://youtu.be/ZZa4wveWqvE" target="_blank" rel="noopener" data-yt="ZZa4wveWqvE" data-dur="10:14">
+          <a data-reveal class="work-card" href="https://youtu.be/ZZa4wveWqvE" target="_blank" rel="noopener" data-yt="ZZa4wveWqvE" data-dur="10:14">
             <span class="work-thumb"><img src="https://i.ytimg.com/vi/ZZa4wveWqvE/hqdefault.jpg" alt="" loading="lazy"><span class="chip chip-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>510</span><span class="chip chip-dur">10:14</span></span>
             <span class="work-title">Tajemnice e-sportu, o których nikt Ci nie powiedział</span><span class="work-chan">Irovain</span>
           </a>
@@ -887,18 +937,18 @@
       </div>
 
       <div class="cat">
-        <h3 class="cat-title">Instagram - krótkie formy</h3>
+        <h3 class="cat-title" data-words="rise">Instagram - krótkie formy</h3>
         <div class="row row-4">
-          <a class="ig-card" href="https://www.instagram.com/p/Dauagi-tb5j/" target="_blank" rel="noopener">
+          <a data-reveal class="ig-card" href="https://www.instagram.com/p/Dauagi-tb5j/" target="_blank" rel="noopener">
             <span class="work-thumb"><img src="/images/instagram/ig1.jpg" alt="Krótka forma wideo na Instagramie" loading="lazy"></span>
           </a>
-          <a class="ig-card" href="https://www.instagram.com/p/DZ9jN2LNw3H/" target="_blank" rel="noopener">
+          <a data-reveal class="ig-card" href="https://www.instagram.com/p/DZ9jN2LNw3H/" target="_blank" rel="noopener">
             <span class="work-thumb"><img src="/images/instagram/ig2.jpg" alt="Krótka forma wideo na Instagramie" loading="lazy"></span>
           </a>
-          <a class="ig-card" href="https://www.instagram.com/p/DXOSC6GDeGn/" target="_blank" rel="noopener">
+          <a data-reveal class="ig-card" href="https://www.instagram.com/p/DXOSC6GDeGn/" target="_blank" rel="noopener">
             <span class="work-thumb"><img src="/images/instagram/ig3.jpg" alt="Krótka forma wideo na Instagramie" loading="lazy"></span>
           </a>
-          <a class="ig-card" href="https://www.instagram.com/p/DcQAsaMxsjw/" target="_blank" rel="noopener">
+          <a data-reveal class="ig-card" href="https://www.instagram.com/p/DcQAsaMxsjw/" target="_blank" rel="noopener">
             <span class="work-thumb"><img src="/images/instagram/ig4.jpg" alt="Krótka forma wideo na Instagramie" loading="lazy"></span>
           </a>
         </div>
@@ -910,45 +960,45 @@
 <section class="section" id="proces">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title">Jak wygląda współpraca</h2>
-      <p>Prosty proces - od przesłania surowego materiału do gotowego filmu w 4K.</p>
+      <h2 class="sec-title" data-words="rise">Jak wygląda współpraca</h2>
+      <p data-reveal>Prosty proces - od przesłania surowego materiału do gotowego filmu w 4K.</p>
     </div>
     <ol class="steps">
-      <li class="step">
+      <li class="step" data-reveal>
         <span class="step-n" aria-hidden="true">1</span>
         <h3>Wysyłasz materiał</h3>
         <p>Podsyłasz surowe pliki przez dowolny serwis chmurowy - bez ograniczeń formatu czy wielkości.</p>
       </li>
-      <li class="step">
+      <li class="step" data-reveal>
         <span class="step-n" aria-hidden="true">2</span>
         <h3>Scenariusz i historia</h3>
         <p>Na podstawie materiału (lub Twojego scenariusza) buduję strukturę opowieści i montuję pierwszą wersję, z tymczasowym lektorem, jeśli jest taka potrzeba.</p>
       </li>
-      <li class="step">
+      <li class="step" data-reveal>
         <span class="step-n" aria-hidden="true">3</span>
         <h3>Wersja do akceptacji</h3>
         <p>Otrzymujesz gotowy montaż z watermarkiem do obejrzenia i komentarzy.</p>
       </li>
-      <li class="step">
+      <li class="step" data-reveal>
         <span class="step-n" aria-hidden="true">4</span>
         <h3>Twój głos</h3>
         <p>Jeśli wszystko gra, nagrywasz finalny voiceover, a ja podmieniam go w montażu.</p>
       </li>
-      <li class="step">
+      <li class="step" data-reveal>
         <span class="step-n" aria-hidden="true">5</span>
         <h3>Gotowy film</h3>
         <p>Dostajesz finalny plik w jakości 4K, bez watermarka, gotowy do publikacji.</p>
       </li>
     </ol>
     <div class="promises">
-      <div class="promise">
+      <div class="promise" data-reveal>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11A8 8 0 1 0 18.5 16"/><path d="M20 5v6h-6"/></svg>
         <div>
           <h3>3 poprawki w cenie</h3>
           <p>Każdy projekt obejmuje trzy rundy poprawek - bez dodatkowych kosztów.</p>
         </div>
       </div>
-      <div class="promise">
+      <div class="promise" data-reveal>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 7 12 2l9 5M9 12h6"/></svg>
         <div>
           <h3>3 miesiące przechowywania</h3>
@@ -962,10 +1012,10 @@
 <section class="section" id="cennik">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title">Cennik</h2>
-      <p>Orientacyjne stawki - dokładna wycena zależy od zakresu, długości i terminu projektu.</p>
+      <h2 class="sec-title" data-words="rise">Cennik</h2>
+      <p data-reveal>Orientacyjne stawki - dokładna wycena zależy od zakresu, długości i terminu projektu.</p>
     </div>
-    <div class="trial">
+    <div class="trial" data-reveal>
       <p class="trial-num" aria-hidden="true">-50%</p>
       <div>
         <h3>Pierwszy montaż za pół ceny</h3>
@@ -973,7 +1023,7 @@
       </div>
     </div>
     <div class="prices">
-      <div class="price">
+      <div class="price" data-reveal>
         <h3>Long form</h3>
         <p class="price-sub">YouTube, 15-40 min - montaż, color grading, dźwięk, tytuły</p>
         <ul>
@@ -982,7 +1032,7 @@
           <li><span>25-40 min</span><strong>1600-2250 zł</strong></li>
         </ul>
       </div>
-      <div class="price">
+      <div class="price" data-reveal>
         <h3>Short form</h3>
         <p class="price-sub">Reels / Shorts, 15-90 sek</p>
         <ul>
@@ -992,7 +1042,7 @@
         </ul>
       </div>
     </div>
-    <div class="extras">
+    <div class="extras" data-reveal>
       <div class="extra">
         <strong>10-15%</strong>
         <span>rabatu dla stałych klientów (np. 4 filmy/mies.)</span>
@@ -1017,13 +1067,13 @@
   <div class="cinema-inner">
     <div class="wrap">
       <figure class="quote">
-        <blockquote><p class="scrub">A great artist, punctual, creative, with his own ideas and an open mind to new skills. The best editor we have worked with in the last 15 years.</p></blockquote>
+        <blockquote><p data-words="dim">A great artist, punctual, creative, with his own ideas and an open mind to new skills. The best editor we have worked with in the last 15 years.</p></blockquote>
         <figcaption>
           <a href="https://www.youtube.com/@BusemPrzezSwiat" target="_blank" rel="noopener">Podróże Busem Przez Świat</a>
           <span>234 tys. subskrybentów na YouTube</span>
         </figcaption>
       </figure>
-      <div class="retention">
+      <div class="retention" data-reveal>
         <strong>40-50%</strong>
         <span>średniej retencji na filmach, które montuję</span>
       </div>
@@ -1033,13 +1083,13 @@
           <img src="/images/portrait2.jpg" alt="Portret Krzysztofa Chruślickiego" loading="lazy">
         </div>
         <div class="about-copy">
-          <h2 class="sec-title">O mnie</h2>
-          <p class="scrub">Montuję od lat treści podróżnicze i lifestyle'owe w dłuższym formacie, realizując projekty dla klientów. Zależy mi na tym, żeby materiał opowiadał historię, a nie tylko dobrze wyglądał.</p>
-          <p class="scrub">Mieszkam w Barnstaple w North Devon i pracuję z klientami zdalnie - materiał trafia do mnie przez chmurę, a gotowy film wraca tą samą drogą, niezależnie od tego, czy jesteś w Polsce, w UK, czy na drugim końcu świata.</p>
-          <p class="scrub">Pracuję w całości w <strong>DaVinci Resolve</strong> - od cięcia, przez dźwięk, po color grading. Wszystko w jednym środowisku, bez przeskakiwania między programami.</p>
-          <p class="scrub">Dobrze czuję się też w środowisku 3D - przy prostych, czytelnych animacjach, które wzmacniają przekaz materiału.</p>
-          <p class="scrub">Nie boję się też sztucznej inteligencji - korzystam z niej świadomie, tam gdzie realnie przyspiesza pracę.</p>
-          <ul class="tools">
+          <h2 class="sec-title" data-words="rise">O mnie</h2>
+          <p data-words="dim">Montuję od lat treści podróżnicze i lifestyle'owe w dłuższym formacie, realizując projekty dla klientów. Zależy mi na tym, żeby materiał opowiadał historię, a nie tylko dobrze wyglądał.</p>
+          <p data-words="dim">Mieszkam w Barnstaple w North Devon i pracuję z klientami zdalnie - materiał trafia do mnie przez chmurę, a gotowy film wraca tą samą drogą, niezależnie od tego, czy jesteś w Polsce, w UK, czy na drugim końcu świata.</p>
+          <p data-words="dim">Pracuję w całości w <strong>DaVinci Resolve</strong> - od cięcia, przez dźwięk, po color grading. Wszystko w jednym środowisku, bez przeskakiwania między programami.</p>
+          <p data-words="dim">Dobrze czuję się też w środowisku 3D - przy prostych, czytelnych animacjach, które wzmacniają przekaz materiału.</p>
+          <p data-words="dim">Nie boję się też sztucznej inteligencji - korzystam z niej świadomie, tam gdzie realnie przyspiesza pracę.</p>
+          <ul class="tools" data-reveal>
             <li>DaVinci Resolve</li>
             <li>Fusion</li>
             <li>Fairlight</li>
@@ -1056,47 +1106,47 @@
 <section class="section" id="faq">
   <div class="wrap faq">
     <div>
-      <h2 class="sec-title">Pytania, zanim zaczniemy</h2>
+      <h2 class="sec-title" data-words="rise">Pytania, zanim zaczniemy</h2>
       <div class="faq-list">
-        <details>
+        <details data-reveal>
           <summary>Jakie projekty realizujesz?</summary>
           <p>Głównie długie formy na YouTube - podróże, lifestyle, tutoriale i historie w stylu dokumentalnym, zwykle od 15 do 40 minut. Montuję też Reels i Shorts - jako osobne edity albo wycięte z Twoich długich filmów.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Jak w praktyce wygląda praca zdalna?</summary>
           <p>Wrzucasz surowy materiał na dowolny dysk w chmurze, bez ograniczeń formatu i wielkości. Wersje robocze dostajesz z watermarkiem, gotowe do obejrzenia i komentowania, a finalny plik 4K wraca tą samą drogą. Pracuję w brytyjskim czasie (godzinę za Polską) i bez problemu dopasowuję się do klientów z innych stref czasowych.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Jak działa pierwszy montaż za pół ceny?</summary>
           <p>Pierwszy projekt rozliczam za połowę mojej zwykłej stawki. To bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl montażu i nasza współpraca Ci pasują, zanim zdecydujesz się na więcej.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Ile poprawek jest w cenie?</summary>
           <p>Każdy projekt, długi i krótki, obejmuje trzy rundy poprawek. Jeśli potrzebujesz więcej, kolejne rundy rozliczam po 125-175 zł za godzinę.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Robisz też color grading i dźwięk?</summary>
           <p>Tak. Pracuję w całości w DaVinci Resolve - cięcie, dźwięk w Fairlight, grafiki w Fusion i color grading - więc cały film powstaje w jednym miejscu.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Co muszę Ci wysłać?</summary>
           <p>Surowy materiał i scenariusz, jeśli go masz - jeśli nie, zbuduję strukturę opowieści na podstawie materiału. Gdy montaż Ci odpowiada, nagrywasz finalny voiceover, a ja podmieniam go w montażu.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Ile trwa montaż?</summary>
           <p>To zależy od długości filmu i ilości materiału. Termin ustalamy przed rozpoczęciem pracy, a jeśli zależy Ci na czasie, ekspresowa realizacja kosztuje 25-30% więcej.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Korzystasz z AI?</summary>
           <p>Tak - świadomie, tam gdzie realnie przyspiesza pracę.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Jak długo przechowujesz mój materiał?</summary>
           <p>Twój surowy materiał trzymam bezpiecznie przez 3 miesiące od dostarczenia finalnej wersji.</p>
         </details>
       </div>
     </div>
-    <aside class="ask">
+    <aside class="ask" data-reveal>
       <img src="/images/avatar.jpg" alt="" width="56" height="56">
       <h3>Nie ma tu Twojego pytania?</h3>
       <p>Napisz bezpośrednio - opowiedz trochę o swoim kanale i filmie, który planujesz.</p>
@@ -1108,10 +1158,10 @@
 <section class="contact" id="contact">
   <div class="wrap contact-grid">
     <div class="contact-intro">
-      <h2>Masz materiał, który potrzebuje historii?</h2>
-      <p>Napisz kilka słów o projekcie - długość materiału, termin, do czego ma służyć - i odezwę się najszybciej jak mogę. Pracuję w brytyjskim czasie (godzinę za Polską) i bez problemu dopasuję się do Twojego harmonogramu.</p>
+      <h2 data-words="rise">Masz materiał, który potrzebuje historii?</h2>
+      <p data-reveal>Napisz kilka słów o projekcie - długość materiału, termin, do czego ma służyć - i odezwę się najszybciej jak mogę. Pracuję w brytyjskim czasie (godzinę za Polską) i bez problemu dopasuję się do Twojego harmonogramu.</p>
     </div>
-    <form class="form" id="contact-form" action="https://formspree.io/f/mvkovjqo" method="POST">
+    <form data-reveal class="form" id="contact-form" action="https://formspree.io/f/mvkovjqo" method="POST">
       <div class="field">
         <label for="cf-name">Imię</label>
         <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Jak się nazywasz?" required>
@@ -1137,7 +1187,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="runtime">
+    <p class="runtime" data-reveal>
       <span class="runtime-tc">4:13:06</span>
       <span class="runtime-label">gotowego filmu na tej stronie</span>
     </p>
@@ -1167,7 +1217,7 @@
   const i18nStrings = {"sending":"Wysyłanie...","success":"Dziękuję! Odezwę się najszybciej jak mogę.","error":"Coś poszło nie tak - napisz proszę bezpośrednio na e-mail."};
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+  const clamp01 = (v) => (v > 0 ? (v < 1 ? v : 1) : 0); // NaN (e.g. a 0px-tall window) counts as 0
 
   /* ---------- Navigation ---------- */
   const pill = document.getElementById('pill');
@@ -1433,9 +1483,8 @@
     }
   }
 
-  /* ---------- Scroll-linked: compact pill, cinema panels, about reveal ---------- */
+  /* ---------- Scroll-linked: compact pill, cinema panels, portrait ---------- */
   const cinemas = [...document.querySelectorAll('.cinema')];
-  const scrubs = [...document.querySelectorAll('.scrub')];
   const about = document.querySelector('.about');
   let scrollTicking = false;
 
@@ -1451,20 +1500,167 @@
       const exit = clamp01(r.bottom / (vh * 0.75));
       c.style.setProperty('--g', Math.min(enter, exit).toFixed(3));
     });
-    scrubs.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      el.style.opacity = (0.2 + 0.8 * clamp01((vh * 0.9 - r.top) / (vh * 0.3))).toFixed(3);
-    });
     if (about) {
       const r = about.getBoundingClientRect();
       about.style.setProperty('--settle', clamp01((vh - r.top) / (vh * 0.8)).toFixed(3));
     }
+    wakeMotion();
   }
   window.addEventListener('scroll', () => {
     if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
+
+  /* ---------- Text split into words ---------- */
+  function splitWords(root){
+    let n = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((ch) => {
+        if (ch.nodeType === 3) {
+          if (!ch.textContent.trim()) return;
+          const frag = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (!part.trim()) { frag.append(' '); return; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            w.style.setProperty('--i', n++);
+            w.textContent = part;
+            frag.append(w);
+          });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1 && ch.tagName !== 'BR') {
+          walk(ch);
+        }
+      });
+    };
+    walk(root);
+    return n;
+  }
+  document.querySelectorAll('.hero h1 .ver').forEach(splitWords);
+  document.querySelectorAll('[data-words]').forEach((el) => {
+    const n = splitWords(el);
+    el.style.setProperty('--span', el.dataset.words === 'dim' ? n : (1 + Math.max(0, n - 1) * 0.14).toFixed(2));
+  });
+
+  /* ---------- Scroll-driven reveals, smoothed so they glide rather than snap ---------- */
+  const heroCopy = document.querySelector('.hero-copy');
+  const RANGES = { reveal: [1.02, 0.32], rise: [0.96, 0.3], dim: [0.86, 0.5] };
+  const motion = [
+    ...[...document.querySelectorAll('[data-reveal]')].map((el) => ({ el, kind: 'reveal' })),
+    ...[...document.querySelectorAll('[data-words]')].map((el) => ({ el, kind: el.dataset.words }))
+  ];
+  const docTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+  function measureMotion(){
+    let prev = null;
+    motion.forEach((m) => {
+      m.top = docTop(m.el);
+      // Cards that sit side by side come in one after another.
+      m.offset = (prev && prev.kind === m.kind && prev.el.parentElement === m.el.parentElement && Math.abs(prev.top - m.top) < 4) ? prev.offset + 70 : 0;
+      prev = m;
+    });
+  }
+  let motionRunning = false;
+  let motionLast = 0;
+  let heroX = 0;
+  function motionFrame(now){
+    const dt = Math.min(0.05, (now - motionLast) / 1000 || 0.016);
+    motionLast = now;
+    const k = 1 - Math.exp(-dt * 7);
+    const vh = window.innerHeight;
+    const y = window.scrollY;
+    let busy = false;
+    motion.forEach((m) => {
+      const [from, range] = RANGES[m.kind] || RANGES.reveal;
+      const target = clamp01((vh * from - (m.top - y + m.offset)) / (vh * range));
+      const next = m.cur + (target - m.cur) * k;
+      const settled = Math.abs(target - next) < 0.002;
+      const value = settled ? target : next;
+      if (!settled) busy = true;
+      if (Math.abs(value - m.cur) > 0.0005 || m.cur === undefined) m.el.style.setProperty('--t', value.toFixed(3));
+      m.cur = value;
+    });
+    if (heroCopy) {
+      const target = clamp01(y / (vh * 0.75));
+      const next = heroX + (target - heroX) * k;
+      heroX = Math.abs(target - next) < 0.002 ? target : next;
+      if (heroX !== target) busy = true;
+      heroCopy.style.setProperty('--x', heroX.toFixed(3));
+    }
+    if (busy) requestAnimationFrame(motionFrame); else motionRunning = false;
+  }
+  function wakeMotion(){
+    if (reducedMotion || motionRunning) return;
+    motionRunning = true;
+    motionLast = performance.now();
+    requestAnimationFrame(motionFrame);
+  }
+  if (!reducedMotion) {
+    motion.forEach((m) => { m.cur = 0; m.el.style.setProperty('--t', 0); });
+    measureMotion();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measureMotion(); wakeMotion(); }).observe(document.body);
+    if (document.fonts) document.fonts.ready.then(() => { measureMotion(); wakeMotion(); });
+  }
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---------- Hero headline rotates between a few versions ---------- */
+  const versions = [...document.querySelectorAll('.hero h1 .ver')];
+  if (!reducedMotion && versions.length > 1) {
+    let current = 0;
+    setInterval(() => {
+      if (document.hidden || window.scrollY > window.innerHeight * 0.6) return;
+      const old = versions[current];
+      current = (current + 1) % versions.length;
+      const next = versions[current];
+      next.classList.add('instant', 'below');
+      next.classList.remove('above');
+      void next.offsetWidth;
+      next.classList.remove('instant', 'below');
+      old.classList.add('above');
+    }, 3800);
+  }
+
+  /* ---------- Cursor bubble over the films ---------- */
+  if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.setAttribute('aria-hidden', 'true');
+    document.body.append(bubble);
+    document.body.classList.add('has-bubble');
+    const isPl = () => document.documentElement.lang.startsWith('pl');
+    const target = { x: -200, y: -200, s: 0 };
+    const pos = { x: -200, y: -200, s: 0 };
+    let running = false;
+    let lastB = 0;
+    const step = (now) => {
+      const dt = Math.min(0.05, (now - lastB) / 1000 || 0.016);
+      lastB = now;
+      const k = 1 - Math.exp(-dt * 14);
+      const ks = 1 - Math.exp(-dt * 10);
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
+      pos.s += (target.s - pos.s) * ks;
+      bubble.style.transform = 'translate3d(' + pos.x.toFixed(1) + 'px,' + pos.y.toFixed(1) + 'px,0) scale(' + pos.s.toFixed(3) + ')';
+      const still = Math.abs(target.x - pos.x) < 0.3 && Math.abs(target.y - pos.y) < 0.3 && Math.abs(target.s - pos.s) < 0.003;
+      if (still) running = false; else requestAnimationFrame(step);
+    };
+    const kick = () => { if (!running) { running = true; lastB = performance.now(); requestAnimationFrame(step); } };
+    document.addEventListener('pointermove', (e) => {
+      target.x = e.clientX;
+      target.y = e.clientY;
+      const card = e.target.closest && e.target.closest('.work-card, .ig-card');
+      if (card && !player.open) {
+        bubble.textContent = card.classList.contains('ig-card') ? 'Instagram' : (isPl() ? 'Odtwórz' : 'Play');
+        if (target.s === 0) { pos.x = target.x; pos.y = target.y; }
+        target.s = 1;
+      } else {
+        target.s = 0;
+      }
+      kick();
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { target.s = 0; kick(); });
+    window.addEventListener('scroll', () => { if (target.s) { target.s = 0; kick(); } }, { passive: true });
+  }
 
   /* ---------- Contact form ---------- */
   const contactForm = document.getElementById('contact-form');

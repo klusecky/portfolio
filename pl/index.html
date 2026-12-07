@@ -40,7 +40,7 @@
       "image": "https://www.chruslicki.com/images/portrait2.jpg",
       "jobTitle": "Montażysta wideo",
       "description": "Montażysta wideo specjalizujący się w długich formach na YouTube i Instagram - cięcie, dźwięk i color grading w DaVinci Resolve. Pracuję zdalnie.",
-      "email": "mailto:klusecky@gmail.com",
+      "email": "mailto:kontakt@chruslicki.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Barnstaple",
@@ -84,7 +84,7 @@
         "addressRegion": "Devon",
         "addressCountry": "GB"
       },
-      "email": "mailto:klusecky@gmail.com",
+      "email": "mailto:kontakt@chruslicki.com",
       "priceRange": "££",
       "availableLanguage": [
         "English",
@@ -605,6 +605,9 @@
     letter-spacing:-.045em; line-height:.92; text-wrap:balance;
   }
   .contact-intro p{ margin-top:28px; max-width:44ch; color:var(--ink-2); }
+  .contact-intro .contact-direct{ margin-top:16px; }
+  .contact-direct a{ color:var(--ink); font-weight:620; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+  .contact-direct a:hover, .contact-direct a:focus-visible{ text-decoration-thickness:2px; }
   .form{ display:grid; gap:18px; padding:36px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
   .field label{ display:block; margin-bottom:8px; font-size:14px; font-weight:620; }
   .field input, .field textarea{
@@ -1263,6 +1266,7 @@
     <div class="contact-intro">
       <h2 data-words="rise">Masz materiał, który potrzebuje historii?</h2>
       <p data-reveal>Napisz kilka słów o projekcie - długość materiału, termin, do czego ma służyć - i odezwę się najszybciej jak mogę. Pracuję w brytyjskim czasie (godzinę za Polską) i bez problemu dopasuję się do Twojego harmonogramu.</p>
+      <p class="contact-direct" data-reveal>Wolisz zwykłego maila? Napisz na <a href="mailto:kontakt@chruslicki.com">kontakt@chruslicki.com</a></p>
     </div>
     <form data-reveal class="form" id="contact-form" action="https://formspree.io/f/mvkovjqo" method="POST">
       <div class="field">
@@ -1338,7 +1342,7 @@
 
 <script>
   /* ---------- i18n (baked at build time) ---------- */
-  const i18nStrings = {"sending":"Wysyłanie...","success":"Dziękuję! Odezwę się najszybciej jak mogę.","error":"Coś poszło nie tak - napisz proszę bezpośrednio na e-mail."};
+  const i18nStrings = {"sending":"Wysyłanie...","success":"Dziękuję! Odezwę się najszybciej jak mogę.","error":"Coś poszło nie tak - napisz proszę bezpośrednio na kontakt@chruslicki.com."};
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp01 = (v) => (v > 0 ? (v < 1 ? v : 1) : 0); // NaN (e.g. a 0px-tall window) counts as 0

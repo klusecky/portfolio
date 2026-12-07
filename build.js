@@ -21,7 +21,7 @@ const SITE = 'https://www.chruslicki.com';
 
 const URLS = { en: `${SITE}/`, pl: `${SITE}/pl/` };
 const OG_IMAGE = `${SITE}/images/portrait2.jpg`;
-const CONTACT_EMAIL = 'klusecky@gmail.com';
+const CONTACT_EMAIL = { en: 'hello@chruslicki.com', pl: 'kontakt@chruslicki.com' };
 
 const SAME_AS = [
   'https://www.youtube.com/@chruslicki',
@@ -65,7 +65,7 @@ const LANGS = {
     form: {
       sending: 'Sending...',
       success: "Thank you! I'll get back to you as soon as possible.",
-      error: 'Something went wrong - please email me directly instead.'
+      error: 'Something went wrong - please email me directly at hello@chruslicki.com.'
     }
   },
   pl: {
@@ -96,7 +96,7 @@ const LANGS = {
     form: {
       sending: 'Wysyłanie...',
       success: 'Dziękuję! Odezwę się najszybciej jak mogę.',
-      error: 'Coś poszło nie tak - napisz proszę bezpośrednio na e-mail.'
+      error: 'Coś poszło nie tak - napisz proszę bezpośrednio na kontakt@chruslicki.com.'
     }
   }
 };
@@ -177,7 +177,7 @@ function buildStructuredData(lang) {
         image: OG_IMAGE,
         jobTitle: cfg.jobTitle,
         description: cfg.personDescription,
-        email: `mailto:${CONTACT_EMAIL}`,
+        email: `mailto:${CONTACT_EMAIL[lang]}`,
         address: ADDRESS,
         knowsLanguage: ['en', 'pl'],
         knowsAbout: ['Video Editing', 'Colour Grading', 'DaVinci Resolve', 'Sound Design', 'YouTube Content'],
@@ -194,7 +194,7 @@ function buildStructuredData(lang) {
         founder: { '@id': `${SITE}/#person` },
         serviceType: lang === 'en' ? 'Video editing' : 'Montaż wideo',
         address: ADDRESS,
-        email: `mailto:${CONTACT_EMAIL}`,
+        email: `mailto:${CONTACT_EMAIL[lang]}`,
         priceRange: '££',
         availableLanguage: ['English', 'Polish'],
         areaServed: [

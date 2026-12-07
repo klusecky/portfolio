@@ -153,41 +153,43 @@
   .hero-where svg{ width:16px; height:16px; flex:none; color:var(--teal-deep); }
   .hero-actions{ margin-top:36px; display:flex; flex-wrap:wrap; gap:12px; }
 
-  .viewer{
-    position:relative; display:block; width:100%; aspect-ratio:16/9;
-    border:0; padding:0; border-radius:22px; overflow:hidden;
-    background:var(--cine); cursor:pointer; text-align:left;
-    box-shadow:0 50px 90px -50px rgba(15,21,23,.65), 0 0 0 1px rgba(15,21,23,.06);
+  /* ---------- Clip stack ---------- */
+  .stack{ position:relative; aspect-ratio:4 / 3; touch-action:pan-y; }
+  .card{
+    position:absolute; left:10%; top:20%; width:80%; aspect-ratio:16 / 9;
+    display:block; padding:0; border:0; border-radius:20px; overflow:hidden;
+    background:var(--cine); color:#fff; text-align:left; cursor:grab;
+    box-shadow:0 34px 70px -34px rgba(15,21,23,.6), 0 0 0 1px rgba(15,21,23,.06);
+    transform-origin:50% 65%; will-change:transform, opacity; opacity:0;
+    user-select:none; -webkit-user-select:none; touch-action:pan-y;
   }
-  .viewer-img{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    opacity:0; transition:opacity .45s ease;
-  }
-  .viewer-img.is-on{ opacity:1; }
-  .viewer::after{
+  .card.is-grabbed{ cursor:grabbing; }
+  .card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+  .card::after{
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(to top, rgba(15,21,23,.86), rgba(15,21,23,0) 58%);
+    transition:opacity .3s ease;
   }
-  .viewer-tc{
-    position:absolute; z-index:2; top:14px; right:14px;
+  .card-tc{
+    position:absolute; z-index:2; top:12px; right:12px;
     padding:5px 9px; border-radius:7px; background:rgba(15,21,23,.62);
-    color:var(--amber); font-size:13px; font-weight:650; letter-spacing:.03em;
+    color:var(--amber); font-size:13px; font-weight:600; letter-spacing:.02em;
     font-variant-numeric:tabular-nums;
   }
-  .viewer-meta{
-    position:absolute; z-index:2; left:20px; right:20px; bottom:18px;
-    display:flex; align-items:flex-end; gap:14px; color:#fff;
+  .card-meta{
+    position:absolute; z-index:2; left:18px; right:18px; bottom:16px;
+    display:flex; align-items:flex-end; gap:14px;
   }
-  .viewer-play{
-    flex:none; display:grid; place-items:center; width:50px; height:50px; border-radius:50%;
+  .card-play{
+    flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:50%;
     background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.32);
     -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    transition:transform .25s var(--ease), background-color .25s ease;
   }
-  .viewer:hover .viewer-play{ transform:scale(1.08); background:rgba(255,255,255,.26); }
-  .viewer-play svg{ width:18px; height:18px; margin-left:3px; }
-  .viewer-title{ display:block; font-size:17px; font-weight:620; line-height:1.3; text-wrap:balance; }
-  .viewer-chan{ display:block; margin-top:3px; font-size:13.5px; color:rgba(255,255,255,.7); }
+  .card-play svg{ width:17px; height:17px; margin-left:3px; }
+  .card-title{ display:block; font-size:16px; font-weight:600; line-height:1.25; letter-spacing:-.02em; text-wrap:balance; }
+  .card-chan{ display:block; margin-top:3px; font-size:13px; color:rgba(255,255,255,.7); }
+  .card:not(.is-top) .card-tc, .card:not(.is-top) .card-meta, .card:not(.is-top)::after{ opacity:0; }
+  .card-tc, .card-meta{ transition:opacity .3s ease; }
 
   /* ---------- Timeline ---------- */
   .timeline{ margin-top:clamp(52px, 6vw, 84px); user-select:none; -webkit-user-select:none; }
@@ -238,11 +240,21 @@
     border-top:1px solid var(--line); border-bottom:1px solid var(--line);
     display:flex; flex-wrap:wrap; align-items:center; gap:16px 40px;
   }
-  .clients-label{ font-size:14.5px; color:var(--ink-3); }
-  .clients ul{ list-style:none; display:flex; flex-wrap:wrap; gap:8px 36px; }
-  .clients li{ font-size:clamp(18px, 1.7vw, 22px); font-weight:600; letter-spacing:-.01em; }
-  .clients-stat{ margin-left:auto; font-size:14.5px; color:var(--ink-2); }
-  .clients-stat strong{ font-weight:600; color:var(--ink); }
+  .clients-label{ flex:0 1 auto; max-width:17ch; font-size:15px; line-height:1.35; color:var(--ink-2); }
+  .logos{
+    flex:1 1 320px; min-width:0; overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+  .logos-run{ display:flex; width:max-content; }
+  .logos-run.is-looping{ animation:logos 32s linear infinite; }
+  .logos:hover .logos-run{ animation-play-state:paused; }
+  .logos ul{ list-style:none; display:flex; align-items:center; }
+  .logos li{ display:flex; align-items:center; height:56px; padding:0 clamp(24px, 3.4vw, 44px); }
+  .logos img{ width:auto; height:var(--h, 30px); filter:brightness(0); opacity:.5; transition:opacity .25s ease, filter .25s ease; }
+  .logos li:hover img{ filter:none; opacity:1; }
+  @keyframes logos{ to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .logos ul{ flex-wrap:wrap; } }
 
   /* ---------- Cinema panels ---------- */
   .cinema{ --g:0; padding:0 calc((1 - var(--g)) * var(--gutter)); }
@@ -485,11 +497,10 @@
 
   /* ---------- Page-load sequence (the one orchestrated entrance) ---------- */
   @media (prefers-reduced-motion: no-preference){
-    .hero-lede, .hero-where, .hero-actions, .viewer, .timeline{ animation:rise .9s var(--ease) both; }
+    .hero-lede, .hero-where, .hero-actions, .timeline{ animation:rise .9s var(--ease) both; }
     .hero-lede{ animation-delay:.08s; }
     .hero-where{ animation-delay:.12s; }
     .hero-actions{ animation-delay:.16s; }
-    .viewer{ animation-delay:.22s; }
     .timeline{ animation-delay:.34s; }
   }
   /* ---------- Scroll-driven reveals ---------- */
@@ -523,7 +534,7 @@
     transform:translate3d(-200px,-200px,0) scale(0);
     will-change:transform;
   }
-  .has-bubble .work-card, .has-bubble .ig-card{ cursor:none; }
+  .has-bubble .work-card, .has-bubble .ig-card, .has-bubble .card.is-top:not(.is-grabbed){ cursor:none; }
 
   @keyframes rise{ from{ opacity:0; transform:translateY(18px); } }
   @media (prefers-reduced-motion: reduce){
@@ -573,15 +584,17 @@
     body{ font-size:16px; }
     .section{ padding:88px 0; }
     .contact{ padding:88px 0 80px; }
-    .viewer-title{ font-size:15px; }
-    .viewer-play{ width:42px; height:42px; }
+    .card{ left:6%; width:88%; }
+    .card-title{ font-size:14px; }
+    .card-play{ width:38px; height:38px; }
+    .card-meta{ left:14px; right:14px; bottom:12px; gap:10px; }
     .tl{ grid-template-columns:minmax(0,1fr); }
     .tl-labels{ display:none; }
     .tl-video{ height:46px; }
     .tl-audio{ height:22px; }
     .tl-tick:not(.is-hour) span{ display:none; }
     .tl-caption{ padding-left:0; }
-    .clients-stat{ margin-left:0; }
+    .clients-label{ max-width:none; }
     .row-2, .row-3{
       grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:84%;
       overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 var(--gutter);
@@ -647,19 +660,7 @@
         </div>
       </div>
 
-      <button class="viewer" id="viewer" type="button">
-        <img class="viewer-img is-on" src="https://i.ytimg.com/vi/f60s08255iA/hqdefault.jpg" alt="">
-        <img class="viewer-img" alt="">
-        <span class="viewer-tc" id="viewer-tc" aria-hidden="true">00:00:00:00</span>
-        <span class="viewer-meta">
-          <span class="viewer-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></span>
-          <span>
-            <span class="sr-only" data-pl="Odtwórz:" data-en="Play:">Odtwórz:</span>
-            <span class="viewer-title" id="viewer-title">Gdzie na wakacje w Polsce? 5 sprawdzonych miejsc z dala od ludzi</span>
-            <span class="viewer-chan" id="viewer-chan">YouTube</span>
-          </span>
-        </span>
-      </button>
+      <div class="stack" id="stack" role="group" data-pl-aria="Filmy z osi czasu - odrzuć wierzchni, żeby zobaczyć kolejny" data-en-aria="Films from the timeline - throw the top one aside to see the next" aria-label="Filmy z osi czasu - odrzuć wierzchni, żeby zobaczyć kolejny"></div>
     </div>
 
     <div class="timeline" id="timeline" hidden>
@@ -672,17 +673,22 @@
           <div class="tl-playhead" id="tl-playhead" aria-hidden="true"></div>
         </div>
       </div>
-      <p class="tl-caption" data-pl="Każdy klip na tej osi to film, który zmontowałem. Przeciągnij po niej albo kliknij klip, żeby go podejrzeć." data-en="Every clip on this timeline is a film I edited. Drag across it or click a clip to preview it.">Każdy klip na tej osi to film, który zmontowałem. Przeciągnij po niej albo kliknij klip, żeby go podejrzeć.</p>
+      <p class="tl-caption" data-pl="Każdy klip na tej osi to film, który zmontowałem. Przeciągnij po niej albo odrzuć wierzchnią kartę, żeby zobaczyć kolejny." data-en="Every clip on this timeline is a film I edited. Drag across it, or throw the top card aside to see the next one.">Każdy klip na tej osi to film, który zmontowałem. Przeciągnij po niej albo odrzuć wierzchnią kartę, żeby zobaczyć kolejny.</p>
     </div>
 
     <div class="clients" data-reveal>
-      <p class="clients-label" data-pl="Montowałem dla" data-en="Edited for">Montowałem dla</p>
-      <ul>
-        <li>Podróże Busem Przez Świat</li>
-        <li>Projekt Fotografia</li>
-        <li>Irovain</li>
-      </ul>
-      <p class="clients-stat" data-pl-html="&lt;strong&gt;788 tys.&lt;/strong&gt; wyświetleń 13 filmów z tej strony" data-en-html="&lt;strong&gt;788K views&lt;/strong&gt; across the 13 films on this page"><strong>788 tys.</strong> wyświetleń 13 filmów z tej strony</p>
+      <p class="clients-label" data-pl="Montowałem filmy powstałe we współpracy z" data-en="I've edited films made in partnership with">Montowałem filmy powstałe we współpracy z</p>
+      <div class="logos">
+        <div class="logos-run" id="logos-run">
+          <ul>
+            <li style="--h:30px"><img src="images/clients/dji.svg" alt="DJI" width="52" height="30"></li>
+            <li style="--h:22px"><img src="images/clients/mbank.svg" alt="mBank" width="95" height="22"></li>
+            <li style="--h:42px"><img src="images/clients/ppn.png" alt="Polskie Parki Narodowe" width="106" height="42"></li>
+            <li style="--h:34px"><img src="images/clients/olx.svg" alt="OLX" width="51" height="34"></li>
+            <li style="--h:26px"><img src="images/clients/airalo.svg" alt="Airalo" width="88" height="26"></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1165,11 +1171,6 @@
   const tlVideo = document.getElementById('tl-video');
   const tlAudio = document.getElementById('tl-audio');
   const playhead = document.getElementById('tl-playhead');
-  const viewer = document.getElementById('viewer');
-  const viewerImgs = [...viewer.querySelectorAll('.viewer-img')];
-  const viewerTitle = document.getElementById('viewer-title');
-  const viewerChan = document.getElementById('viewer-chan');
-  const viewerTc = document.getElementById('viewer-tc');
 
   const toSeconds = (s) => s.split(':').reduce((acc, v) => acc * 60 + Number(v), 0);
   const pad = (n) => String(n).padStart(2, '0');
@@ -1267,27 +1268,6 @@
       return 0;
     };
 
-    let frontImg = 0;
-    let swapToken = 0;
-    function showInViewer(c){
-      viewerTitle.textContent = c.title;
-      viewerChan.textContent = c.chan;
-      const token = ++swapToken;
-      bestThumb(c.id).then((src) => {
-        if (token !== swapToken) return;
-        const back = viewerImgs[1 - frontImg];
-        const reveal = () => {
-          if (token !== swapToken) return;
-          back.classList.add('is-on');
-          viewerImgs[frontImg].classList.remove('is-on');
-          frontImg = 1 - frontImg;
-        };
-        if (back.src === src && back.complete) { reveal(); return; }
-        back.onload = reveal;
-        back.src = src;
-      });
-    }
-
     let t = reducedMotion ? clips[Math.floor(Math.random() * clips.length)].start + 1 : Math.random() * total;
     let active = -1;
     let holdUntil = 0;
@@ -1296,16 +1276,237 @@
     let last = performance.now();
     const LOOP_SECONDS = 80;
 
+    /* ---------- Clip stack: the timeline's films, dealt like a hand of cards ---------- */
+    const stackEl = document.getElementById('stack');
+    const POSES = [
+      { x: 0, y: 0, r: -2, s: 1 },
+      { x: 0.07, y: -0.06, r: 5, s: 0.95 },
+      { x: -0.08, y: 0.03, r: -7, s: 0.91 },
+      { x: 0.11, y: 0.06, r: 9, s: 0.87 },
+      { x: -0.11, y: -0.04, r: -10, s: 0.84 }
+    ];
+    const VISIBLE = POSES.length;
+    const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>';
+    const playWord = () => (document.documentElement.lang.startsWith('pl') ? 'Odtwórz: ' : 'Play: ');
+    const prop = (v) => ({ x: v, v: 0 });
+    const cards = clips.map((c, i) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'card';
+      el.innerHTML = '<img alt="" draggable="false"><span class="card-tc" aria-hidden="true"></span><span class="card-meta"><span class="card-play" aria-hidden="true">' + PLAY_ICON + '</span><span><span class="card-title"></span><span class="card-chan"></span></span></span>';
+      const img = el.querySelector('img');
+      img.src = 'https://i.ytimg.com/vi/' + c.id + '/hqdefault.jpg';
+      el.querySelector('.card-title').textContent = c.title;
+      el.querySelector('.card-chan').textContent = c.chan;
+      el.setAttribute('aria-label', playWord() + c.title);
+      stackEl.append(el);
+      return { c, i, el, img, tc: el.querySelector('.card-tc'), x: prop(0), y: prop(0), r: prop(0), s: prop(1), o: prop(0), slot: 99, ready: 0, flyUntil: 0, upgraded: false };
+    });
+    const cardOf = (el) => cards.find((cd) => cd.el === el);
+    const cardW = () => cards[0].el.offsetWidth || 1;
+
+    let order = [];
+    let firstLayout = true;
+    let pendingFling = null;
+    let grab = null;
+    const mouse = { x: 0, y: 0 };
+
+    function layoutStack(activeIdx){
+      const n = cards.length;
+      const prevTop = order[0];
+      const now = performance.now();
+      order = Array.from({ length: n }, (_, k) => (activeIdx + k) % n);
+      order.forEach((ci, slot) => {
+        const cd = cards[ci];
+        cd.slot = slot;
+        const top = slot === 0;
+        cd.el.classList.toggle('is-top', top);
+        cd.el.tabIndex = top ? 0 : -1;
+        if (top) cd.el.removeAttribute('aria-hidden'); else cd.el.setAttribute('aria-hidden', 'true');
+        if (firstLayout) {
+          const w = cardW();
+          cd.x.x = w * 1.1; cd.y.x = w * 0.45; cd.r.x = 24; cd.s.x = 0.9; cd.o.x = 0;
+          cd.ready = reducedMotion ? 0 : now + 350 + Math.min(slot, VISIBLE) * 140;
+        }
+        if (slot < 3 && !cd.upgraded) {
+          cd.upgraded = true;
+          bestThumb(cd.c.id).then((src) => { if (cd.img.src !== src) cd.img.src = src; });
+        }
+      });
+      if (!firstLayout && prevTop !== undefined && prevTop !== order[0] && !reducedMotion) {
+        const cd = cards[prevTop];
+        if (cd.slot >= VISIBLE) {
+          // The old top card leaves the hand: it gets dealt off to the side.
+          const w = cardW();
+          const f = pendingFling || { vx: w * 5.2, vy: -w * 1.1 };
+          cd.x.v = f.vx; cd.y.v = f.vy; cd.r.v = f.vx * 0.05;
+          cd.flyUntil = now + 480;
+        }
+      }
+      pendingFling = null;
+      firstLayout = false;
+      wakeStack();
+    }
+
+    const spring = (p, target, dt, k, c) => { p.v += ((target - p.x) * k - p.v * c) * dt; p.x += p.v * dt; };
+    const near = (p, target, eps) => Math.abs(target - p.x) < eps && Math.abs(p.v) < eps * 4;
+    let stackRunning = false;
+    let stackLast = 0;
+    function stackFrame(now){
+      const dt = Math.min(0.034, Math.max(0.001, (now - stackLast) / 1000 || 0.016));
+      stackLast = now;
+      const w = cardW();
+      const vh = window.innerHeight || 1;
+      const scatter = reducedMotion ? 0 : clamp01(window.scrollY / (vh * 0.9));
+      const spread = 1 + scatter * (window.innerWidth < 720 ? 0.5 : 1.3);
+      let busy = false;
+      cards.forEach((cd) => {
+        const visible = cd.slot < VISIBLE;
+        const pose = POSES[Math.min(cd.slot, VISIBLE - 1)];
+        const depth = Math.max(0, VISIBLE - cd.slot) * 5;
+        let tx = pose.x * w * spread + mouse.x * depth;
+        let ty = pose.y * w * spread - scatter * Math.min(cd.slot, VISIBLE) * 26 + mouse.y * depth;
+        let tr = pose.r * spread;
+        let ts = pose.s * (visible ? 1 : 0.9);
+        const to = visible ? 1 : 0;
+        if (now < cd.ready) { busy = true; return; }
+        if (grab && grab.cd === cd) {
+          tx = cd.x.x; ty = cd.y.x; tr = pose.r + (cd.x.x / w) * 14; ts = 1.03;
+        }
+        if (reducedMotion) {
+          cd.x.x = tx; cd.y.x = ty; cd.r.x = tr; cd.s.x = ts; cd.o.x = to;
+        } else if (now < cd.flyUntil) {
+          const drag = Math.exp(-dt * 1.6);
+          cd.x.x += cd.x.v * dt; cd.y.x += cd.y.v * dt; cd.r.x += cd.r.v * dt;
+          cd.x.v *= drag; cd.y.v *= drag; cd.r.v *= drag;
+          spring(cd.o, 0, dt, 60, 16);
+          spring(cd.s, 0.92, dt, 120, 20);
+          busy = true;
+        } else {
+          if (cd.flyUntil) {
+            // Off screen and faded: slip it quietly to the back of the hand.
+            cd.flyUntil = 0;
+            cd.x.x = tx; cd.y.x = ty; cd.r.x = tr; cd.x.v = cd.y.v = cd.r.v = 0; cd.o.x = 0; cd.o.v = 0;
+          }
+          spring(cd.x, tx, dt, 170, 21);
+          spring(cd.y, ty, dt, 170, 21);
+          spring(cd.r, tr, dt, 170, 21);
+          spring(cd.s, ts, dt, 220, 24);
+          spring(cd.o, to, dt, 120, 22);
+          if (!(near(cd.x, tx, 0.3) && near(cd.y, ty, 0.3) && near(cd.r, tr, 0.05) && near(cd.s, ts, 0.002) && near(cd.o, to, 0.004))) busy = true;
+        }
+        const o = clamp01(cd.o.x);
+        cd.el.style.transform = 'translate3d(' + cd.x.x.toFixed(1) + 'px,' + cd.y.x.toFixed(1) + 'px,0) rotate(' + cd.r.x.toFixed(2) + 'deg) scale(' + cd.s.x.toFixed(3) + ')';
+        cd.el.style.opacity = o.toFixed(3);
+        cd.el.style.visibility = o < 0.01 ? 'hidden' : '';
+        cd.el.style.zIndex = now < cd.flyUntil || (grab && grab.cd === cd) ? 100 : cards.length - cd.slot;
+      });
+      if (busy || grab) requestAnimationFrame(stackFrame); else stackRunning = false;
+    }
+    function wakeStack(){
+      if (stackRunning) return;
+      stackRunning = true;
+      stackLast = performance.now();
+      requestAnimationFrame(stackFrame);
+    }
+
+    function jumpTo(i, fling){
+      pendingFling = fling || null;
+      t = clips[i].start + 0.5;
+      holdUntil = performance.now() + 9000;
+      render();
+    }
+
+    stackEl.addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('.card');
+      if (!el || e.button !== 0) return;
+      const cd = cardOf(el);
+      grab = { cd, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: cd.x.x, oy: cd.y.x, hist: [], moved: false, top: cd.slot === 0 };
+      if (grab.top) {
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-grabbed');
+        holdUntil = Infinity;
+        wakeStack();
+      }
+    });
+    stackEl.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' && !grab) {
+        const r = stackEl.getBoundingClientRect();
+        mouse.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        mouse.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        holdUntil = Math.max(holdUntil, performance.now() + 2500); // don't deal a card away from under the cursor
+        wakeStack();
+      }
+      if (!grab || grab.id !== e.pointerId) return;
+      const dx = e.clientX - grab.sx;
+      const dy = e.clientY - grab.sy;
+      if (Math.hypot(dx, dy) > 6) grab.moved = true;
+      if (!grab.top) return;
+      grab.cd.x.x = grab.ox + dx; grab.cd.x.v = 0;
+      grab.cd.y.x = grab.oy + dy; grab.cd.y.v = 0;
+      grab.hist.push({ t: e.timeStamp, x: e.clientX, y: e.clientY });
+      if (grab.hist.length > 6) grab.hist.shift();
+    });
+    stackEl.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mouse.x = 0; mouse.y = 0;
+      wakeStack();
+    });
+    const release = (e) => {
+      if (!grab || grab.id !== e.pointerId) return;
+      const g = grab;
+      grab = null;
+      g.cd.el.classList.remove('is-grabbed');
+      holdUntil = performance.now() + 8000;
+      wakeStack();
+      if (e.type === 'pointercancel') return;
+      if (!g.moved) {
+        if (g.top) openPlayer(g.cd.c.id, g.cd.c.title);
+        else jumpTo(g.cd.i);
+        return;
+      }
+      if (!g.top) return;
+      const a = g.hist[0];
+      const b = g.hist[g.hist.length - 1];
+      let vx = 0, vy = 0;
+      if (a && b && b.t > a.t && e.timeStamp - b.t < 120) {
+        vx = (b.x - a.x) / (b.t - a.t) * 1000;
+        vy = (b.y - a.y) / (b.t - a.t) * 1000;
+      }
+      const w = cardW();
+      const landing = Math.hypot(g.cd.x.x + vx * 0.15, g.cd.y.x + vy * 0.15);
+      if (landing > w * 0.45) {
+        const speed = Math.hypot(vx, vy);
+        if (speed < w * 3) {
+          // A slow drag still needs to leave with some energy, in the direction it was pulled.
+          const len = Math.hypot(g.cd.x.x, g.cd.y.x) || 1;
+          vx = (g.cd.x.x / len) * w * 3; vy = (g.cd.y.x / len) * w * 3;
+        }
+        jumpTo((g.cd.i + 1) % cards.length, { vx, vy });
+      } else {
+        g.cd.x.v = vx * 0.5; g.cd.y.v = vy * 0.5;
+      }
+    };
+    stackEl.addEventListener('pointerup', release);
+    stackEl.addEventListener('pointercancel', release);
+    stackEl.addEventListener('click', (e) => {
+      const el = e.target.closest('.card');
+      if (el && e.detail === 0) { const cd = cardOf(el); openPlayer(cd.c.id, cd.c.title); } // keyboard
+    });
+    window.addEventListener('scroll', wakeStack, { passive: true });
+    window.addEventListener('resize', wakeStack);
+
+
     function render(){
       playhead.style.transform = 'translateX(' + timeToX(t).toFixed(1) + 'px)';
-      viewerTc.textContent = timecode(t);
       const i = clipIndexAt(t);
       if (i !== active) {
         if (active >= 0) clips[active].el.classList.remove('is-active');
         clips[i].el.classList.add('is-active');
         active = i;
-        showInViewer(clips[i]);
+        layoutStack(i);
       }
+      cards[i].tc.textContent = timecode(t);
     }
 
     const scrubTo = (e) => {
@@ -1322,11 +1523,6 @@
     const endDrag = () => { dragging = false; holdUntil = performance.now() + 7000; };
     tlBody.addEventListener('pointerup', endDrag);
     tlBody.addEventListener('pointercancel', endDrag);
-
-    viewer.addEventListener('click', () => {
-      const c = clips[active];
-      if (c) openPlayer(c.id, c.title);
-    });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(timeline);
@@ -1449,7 +1645,9 @@
       m.cur = value;
     });
     if (heroCopy) {
-      const target = clamp01(y / (vh * 0.75));
+      // Starts once the bottom of the hero copy has risen into the top 40% of the screen.
+      const copyBottom = docTop(heroCopy) + heroCopy.offsetHeight;
+      const target = clamp01((y + vh * 0.4 - copyBottom) / (vh * 0.4));
       const next = heroX + (target - heroX) * k;
       heroX = Math.abs(target - next) < 0.002 ? target : next;
       if (heroX !== target) busy = true;
@@ -1517,8 +1715,8 @@
     document.addEventListener('pointermove', (e) => {
       target.x = e.clientX;
       target.y = e.clientY;
-      const card = e.target.closest && e.target.closest('.work-card, .ig-card');
-      if (card && !player.open) {
+      const card = e.target.closest && e.target.closest('.work-card, .ig-card, .card.is-top');
+      if (card && !player.open && !card.classList.contains('is-grabbed')) {
         bubble.textContent = card.classList.contains('ig-card') ? 'Instagram' : (isPl() ? 'Odtwórz' : 'Play');
         if (target.s === 0) { pos.x = target.x; pos.y = target.y; }
         target.s = 1;
@@ -1529,6 +1727,16 @@
     }, { passive: true });
     document.addEventListener('pointerleave', () => { target.s = 0; kick(); });
     window.addEventListener('scroll', () => { if (target.s) { target.s = 0; kick(); } }, { passive: true });
+  }
+
+  /* ---------- Logo strip loops: a second, hidden copy follows the first ---------- */
+  const logosRun = document.getElementById('logos-run');
+  if (logosRun && !reducedMotion) {
+    const copy = logosRun.querySelector('ul').cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+    logosRun.append(copy);
+    logosRun.classList.add('is-looping');
   }
 
   /* ---------- Contact form ---------- */

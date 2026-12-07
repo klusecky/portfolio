@@ -340,20 +340,51 @@
   }
   .trial h3{ font-size:clamp(22px, 2.2vw, 28px); }
   .trial p{ margin-top:8px; max-width:58ch; font-size:16px; color:rgba(255,255,255,.74); }
-  .prices{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
-  .price{ padding:36px 40px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
-  .price h3{ font-size:26px; font-weight:600; }
-  .price-sub{ margin-top:6px; font-size:15px; color:var(--ink-2); }
-  .price ul{ list-style:none; margin-top:24px; }
-  .price li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 0; border-top:1px solid var(--line); }
-  .price li span{ color:var(--ink-2); }
-  .price li strong{ font-weight:680; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .extras{
-    margin-top:24px; padding:32px 40px; border-radius:24px; border:1px solid var(--line);
-    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px 32px;
+  .quote-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:24px; align-items:start; }
+  .quote-side{ display:grid; gap:24px; }
+  .quote-side .trial{ grid-template-columns:minmax(0,1fr); margin:0; padding:32px; gap:14px; }
+  .quote-side .trial .trial-num{ font-size:clamp(64px, 6.4vw, 92px); }
+
+  /* What shapes the quote: one timeline track per factor, each clip stretching and shrinking */
+  .factors{ padding:34px 36px 20px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
+  .factors h3, .how h3{ font-size:22px; letter-spacing:-.03em; }
+  .factors ol{ list-style:none; margin-top:18px; }
+  .factor{
+    display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,.8fr); align-items:center; gap:6px 18px;
+    padding:18px 0; border-top:1px solid var(--line);
   }
-  .extra strong{ display:block; font-size:24px; font-weight:600; color:var(--teal-deep); font-variant-numeric:tabular-nums; }
-  .extra span{ display:block; margin-top:4px; font-size:14.5px; line-height:1.45; color:var(--ink-2); }
+  .factor-tag{
+    display:grid; place-items:center; height:30px; border-radius:7px;
+    background:var(--ink); color:#fff; font-size:12px; font-weight:600; letter-spacing:.02em;
+  }
+  .factor h4{ font-size:17px; font-weight:600; letter-spacing:-.02em; }
+  .factor p{ margin-top:2px; font-size:14.5px; line-height:1.45; color:var(--ink-2); }
+  .factor-lane{ position:relative; height:30px; border-radius:7px; background:var(--teal-wash); overflow:hidden; }
+  .factor-clip{
+    position:absolute; left:0; top:0; bottom:0; width:var(--b); border-radius:7px;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.14) 0 6px, transparent 6px 14px), var(--teal-deep);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .factor-clip.is-amber{ background:repeating-linear-gradient(115deg, rgba(255,255,255,.2) 0 6px, transparent 6px 14px), var(--amber); }
+  @media (prefers-reduced-motion: no-preference){
+    .factor-clip{ animation:vary var(--d) cubic-bezier(.45,0,.25,1) infinite alternate; animation-delay:var(--o, 0s); }
+  }
+  @keyframes vary{ from{ width:var(--a); } to{ width:var(--b); } }
+  .factors-note{ padding:16px 0 6px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+
+  .how{ padding:32px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
+  .how ol{ list-style:none; margin-top:18px; display:grid; gap:16px; }
+  .how li{ display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 14px; }
+  .how-n{
+    grid-row:1 / span 2; display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line-2); font-size:14px; font-weight:600;
+  }
+  .how h4{ font-size:16.5px; font-weight:600; letter-spacing:-.02em; line-height:32px; }
+  .how p{ font-size:14.5px; line-height:1.45; color:var(--ink-2); }
+  .how-extra{ list-style:none; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); display:grid; gap:8px; }
+  .how-extra li{ display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:var(--ink-2); }
+  .how-extra svg{ flex:none; width:18px; height:18px; margin-top:2px; color:var(--teal-deep); }
+  .how .btn{ margin-top:24px; width:100%; }
 
   /* ---------- Testimonial + about ---------- */
   .quote{ max-width:980px; }
@@ -578,7 +609,7 @@
     .step-n{ grid-row:1 / span 2; }
     .step h3{ grid-column:2; margin-top:8px; }
     .step p{ grid-column:2; }
-    .extras{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .quote-grid{ grid-template-columns:minmax(0,1fr); }
     .about{ grid-template-columns:minmax(0,1fr); }
     .portrait{ position:relative; top:auto; max-width:420px; }
     .faq{ grid-template-columns:minmax(0,1fr); }
@@ -633,9 +664,10 @@
     .row-4{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
     .work-over{ left:18px; right:18px; bottom:16px; }
     .trial{ grid-template-columns:minmax(0,1fr); padding:28px; }
-    .prices{ grid-template-columns:minmax(0,1fr); }
-    .price{ padding:28px; }
-    .extras{ padding:26px; }
+    .factors{ padding:26px 22px 14px; }
+    .factor{ grid-template-columns:44px minmax(0,1fr); }
+    .factor-lane{ grid-column:2; height:22px; }
+    .how{ padding:26px 22px; }
     .promises{ grid-template-columns:minmax(0,1fr); }
     .form{ padding:24px; }
     .foot-row{ flex-direction:column-reverse; align-items:flex-start; }
@@ -659,7 +691,7 @@
   <nav id="site-nav" data-pl-aria="Główna nawigacja" data-en-aria="Main navigation" aria-label="Główna nawigacja">
     <a href="#work" data-pl="Projekty" data-en="Work">Projekty</a>
     <a href="#proces" data-pl="Proces" data-en="Process">Proces</a>
-    <a href="#cennik" data-pl="Cennik" data-en="Pricing">Cennik</a>
+    <a href="#cennik" data-pl="Wycena" data-en="Pricing">Wycena</a>
     <a href="#about" data-pl="O mnie" data-en="About">O mnie</a>
     <a href="#faq" data-pl="Pytania" data-en="FAQ">Pytania</a>
     <a class="nav-contact" href="#contact" data-pl="Kontakt" data-en="Contact">Kontakt</a>
@@ -900,52 +932,89 @@
 <section class="section" id="cennik">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title" data-words="rise" data-pl="Cennik" data-en="Pricing">Cennik</h2>
-      <p data-reveal data-pl="Orientacyjne stawki - dokładna wycena zależy od zakresu, długości i terminu projektu." data-en="Indicative rates - the exact quote depends on scope, length and turnaround time.">Orientacyjne stawki - dokładna wycena zależy od zakresu, długości i terminu projektu.</p>
+      <h2 class="sec-title" data-words="rise" data-pl="Wycena szyta na miarę" data-en="Priced for your project">Wycena szyta na miarę</h2>
+      <p data-reveal data-pl="Nie mam sztywnego cennika, bo żadne dwa filmy nie są takie same. Cenę ustalam osobno dla każdego projektu, w zależności od tego, jak bardzo jest złożony." data-en="There's no fixed price list, because no two films are alike. Every quote is put together for the project in front of me, depending on how complex it is.">Nie mam sztywnego cennika, bo żadne dwa filmy nie są takie same. Cenę ustalam osobno dla każdego projektu, w zależności od tego, jak bardzo jest złożony.</p>
     </div>
-    <div class="trial" data-reveal>
-      <p class="trial-num" aria-hidden="true">-50%</p>
-      <div>
-        <h3 data-pl="Pierwszy montaż za pół ceny" data-en="Your first edit at half price">Pierwszy montaż za pół ceny</h3>
-        <p data-pl="Pierwszy projekt rozliczam za pół stawki - to bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl i nasza współpraca Ci pasują." data-en="I charge half my rate for your first project - a low-risk way for both of us to see whether the style and the way we work together are a good fit.">Pierwszy projekt rozliczam za pół stawki - to bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl i nasza współpraca Ci pasują.</p>
+    <div class="quote-grid">
+      <div class="factors" data-reveal>
+        <h3 data-pl="Co wpływa na wycenę" data-en="What shapes the quote">Co wpływa na wycenę</h3>
+        <ol>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">V1</span>
+            <div>
+              <h4 data-pl="Długość filmu" data-en="Length of the film">Długość filmu</h4>
+              <p data-pl="Od krótkiej rolki po 40-minutowy film na YouTube." data-en="From a short reel to a 40-minute YouTube video.">Od krótkiej rolki po 40-minutowy film na YouTube.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:18%; --b:94%; --d:5.2s; --o:-1.1s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">SRC</span>
+            <div>
+              <h4 data-pl="Ilość materiału" data-en="Amount of footage">Ilość materiału</h4>
+              <p data-pl="Ile godzin surowych nagrań trzeba obejrzeć i ułożyć w historię." data-en="How many hours of raw footage need watching and shaping into a story.">Ile godzin surowych nagrań trzeba obejrzeć i ułożyć w historię.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:22%; --b:86%; --d:6.4s; --o:-3.2s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">FX</span>
+            <div>
+              <h4 data-pl="Grafika i animacje" data-en="Graphics &amp; animation">Grafika i animacje</h4>
+              <p data-pl="Napisy, mapy, grafiki i proste animacje 3D." data-en="Titles, maps, graphics and simple 3D animation.">Napisy, mapy, grafiki i proste animacje 3D.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:10%; --b:72%; --d:4.6s; --o:-2.4s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">A1</span>
+            <div>
+              <h4 data-pl="Dźwięk i kolor" data-en="Sound &amp; colour">Dźwięk i kolor</h4>
+              <p data-pl="Czyszczenie audio, sound design i color grading." data-en="Audio clean-up, sound design and colour grading.">Czyszczenie audio, sound design i color grading.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:30%; --b:88%; --d:5.8s; --o:-4.1s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">TC</span>
+            <div>
+              <h4 data-pl="Termin" data-en="Turnaround">Termin</h4>
+              <p data-pl="Standardowy czas realizacji albo ekspres." data-en="A standard schedule or a rush job.">Standardowy czas realizacji albo ekspres.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip is-amber" style="--a:26%; --b:78%; --d:4.2s; --o:-0.6s"></span></span>
+          </li>
+        </ol>
+        <p class="factors-note" data-pl="Im więcej ścieżek na osi czasu, tym więcej pracy - prosto i przejrzyście." data-en="The more tracks on the timeline, the more work - simple as that.">Im więcej ścieżek na osi czasu, tym więcej pracy - prosto i przejrzyście.</p>
       </div>
-    </div>
-    <div class="prices">
-      <div class="price" data-reveal>
-        <h3>Long form</h3>
-        <p class="price-sub" data-pl="YouTube, 15-40 min - montaż, color grading, dźwięk, tytuły" data-en="YouTube, 15-40 min - editing, colour grading, sound, titles">YouTube, 15-40 min - montaż, color grading, dźwięk, tytuły</p>
-        <ul>
-          <li><span data-pl="Do 15 min" data-en="Up to 15 min">Do 15 min</span><strong data-pl="750-1100 zł" data-en="£150-220">750-1100 zł</strong></li>
-          <li><span>15-25 min</span><strong data-pl="1100-1600 zł" data-en="£220-320">1100-1600 zł</strong></li>
-          <li><span>25-40 min</span><strong data-pl="1600-2250 zł" data-en="£320-450">1600-2250 zł</strong></li>
-        </ul>
-      </div>
-      <div class="price" data-reveal>
-        <h3>Short form</h3>
-        <p class="price-sub" data-pl="Reels / Shorts, 15-90 sek" data-en="Reels / Shorts, 15-90 sec">Reels / Shorts, 15-90 sek</p>
-        <ul>
-          <li><span data-pl="Pojedynczy edit" data-en="Single edit">Pojedynczy edit</span><strong data-pl="175-300 zł" data-en="£35-60">175-300 zł</strong></li>
-          <li><span data-pl="Pakiet 10 szortów / mies." data-en="Package of 10 shorts / month">Pakiet 10 szortów / mies.</span><strong data-pl="1500-2250 zł" data-en="£300-450">1500-2250 zł</strong></li>
-          <li><span data-pl="Repurposing z long-forma" data-en="Repurposed from long-form">Repurposing z long-forma</span><strong data-pl="125-200 zł" data-en="£25-40">125-200 zł</strong></li>
-        </ul>
-      </div>
-    </div>
-    <div class="extras" data-reveal>
-      <div class="extra">
-        <strong>10-15%</strong>
-        <span data-pl="rabatu dla stałych klientów (np. 4 filmy/mies.)" data-en="discount for recurring clients (e.g. 4 videos/month)">rabatu dla stałych klientów (np. 4 filmy/mies.)</span>
-      </div>
-      <div class="extra">
-        <strong>+25-30%</strong>
-        <span data-pl="za ekspresowy termin realizacji" data-en="for a rush turnaround">za ekspresowy termin realizacji</span>
-      </div>
-      <div class="extra">
-        <strong data-pl="3 rundy" data-en="3 rounds">3 rundy</strong>
-        <span data-pl="poprawek wliczone w cenę - dotyczy long i short form" data-en="of revisions included in the price - long and short form">poprawek wliczone w cenę - dotyczy long i short form</span>
-      </div>
-      <div class="extra">
-        <strong data-pl="125-175 zł/h" data-en="£25-35/h">125-175 zł/h</strong>
-        <span data-pl="za dodatkowe rundy poprawek ponad pakiet" data-en="for extra revision rounds beyond those included">za dodatkowe rundy poprawek ponad pakiet</span>
+      <div class="quote-side">
+        <div class="trial" data-reveal>
+          <p class="trial-num" aria-hidden="true">-50%</p>
+          <div>
+            <h3 data-pl="Pierwszy montaż za pół ceny" data-en="Your first edit at half price">Pierwszy montaż za pół ceny</h3>
+            <p data-pl="Pierwszy projekt rozliczam za pół stawki - to bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl i nasza współpraca Ci pasują." data-en="I charge half my rate for your first project - a low-risk way for both of us to see whether the style and the way we work together are a good fit.">Pierwszy projekt rozliczam za pół stawki - to bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl i nasza współpraca Ci pasują.</p>
+          </div>
+        </div>
+        <div class="how" data-reveal>
+          <h3 data-pl="Jak dostajesz wycenę" data-en="How you get a quote">Jak dostajesz wycenę</h3>
+          <ol>
+          <li>
+            <span class="how-n" aria-hidden="true">1</span>
+            <h4 data-pl="Opisujesz projekt" data-en="Tell me about the project">Opisujesz projekt</h4>
+            <p data-pl="Długość, materiał, termin i to, do czego film ma służyć." data-en="Length, footage, deadline and what the film is for.">Długość, materiał, termin i to, do czego film ma służyć.</p>
+          </li>
+          <li>
+            <span class="how-n" aria-hidden="true">2</span>
+            <h4 data-pl="Oglądam materiał" data-en="I look at the footage">Oglądam materiał</h4>
+            <p data-pl="Jeśli trzeba, dopytuję o szczegóły albo proszę o próbkę nagrań." data-en="If needed, I ask a few questions or for a sample of the footage.">Jeśli trzeba, dopytuję o szczegóły albo proszę o próbkę nagrań.</p>
+          </li>
+          <li>
+            <span class="how-n" aria-hidden="true">3</span>
+            <h4 data-pl="Dostajesz wycenę" data-en="You get a quote">Dostajesz wycenę</h4>
+            <p data-pl="Konkretną kwotę i termin, zanim zacznę pracę." data-en="A clear price and deadline before I start.">Konkretną kwotę i termin, zanim zacznę pracę.</p>
+          </li>
+          </ol>
+          <ul class="how-extra">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="3 rundy poprawek zawsze w cenie" data-en="3 rounds of revisions always included">3 rundy poprawek zawsze w cenie</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pl="Niższa stawka przy stałej współpracy" data-en="A lower rate for ongoing work">Niższa stawka przy stałej współpracy</span></li>
+          </ul>
+          <a class="btn btn-ink" href="#contact" data-pl="Poproś o wycenę" data-en="Ask for a quote">Poproś o wycenę</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1013,7 +1082,7 @@
         </details>
         <details data-reveal>
           <summary data-pl="Ile poprawek jest w cenie?" data-en="How many revisions are included?">Ile poprawek jest w cenie?</summary>
-          <p data-pl="Każdy projekt, długi i krótki, obejmuje trzy rundy poprawek. Jeśli potrzebujesz więcej, kolejne rundy rozliczam po 125-175 zł za godzinę." data-en="Three rounds of revisions come with every long- and short-form project. If you need more, extra rounds are billed at £25-35 an hour.">Każdy projekt, długi i krótki, obejmuje trzy rundy poprawek. Jeśli potrzebujesz więcej, kolejne rundy rozliczam po 125-175 zł za godzinę.</p>
+          <p data-pl="Każdy projekt, długi i krótki, obejmuje trzy rundy poprawek. Jeśli potrzebujesz więcej, kolejne rundy wyceniam osobno." data-en="Three rounds of revisions come with every long- and short-form project. If you need more, extra rounds are quoted separately.">Każdy projekt, długi i krótki, obejmuje trzy rundy poprawek. Jeśli potrzebujesz więcej, kolejne rundy wyceniam osobno.</p>
         </details>
         <details data-reveal>
           <summary data-pl="Robisz też color grading i dźwięk?" data-en="Do you handle colour grading and sound too?">Robisz też color grading i dźwięk?</summary>
@@ -1025,7 +1094,7 @@
         </details>
         <details data-reveal>
           <summary data-pl="Ile trwa montaż?" data-en="How long does an edit take?">Ile trwa montaż?</summary>
-          <p data-pl="To zależy od długości filmu i ilości materiału. Termin ustalamy przed rozpoczęciem pracy, a jeśli zależy Ci na czasie, ekspresowa realizacja kosztuje 25-30% więcej." data-en="It depends on the length of the film and how much footage there is. We agree a deadline before I start, and if you need it sooner, a rush turnaround costs 25-30% extra.">To zależy od długości filmu i ilości materiału. Termin ustalamy przed rozpoczęciem pracy, a jeśli zależy Ci na czasie, ekspresowa realizacja kosztuje 25-30% więcej.</p>
+          <p data-pl="To zależy od długości filmu i ilości materiału. Termin ustalamy przed rozpoczęciem pracy, a jeśli zależy Ci na czasie, ekspresowa realizacja jest możliwa za dopłatą." data-en="It depends on the length of the film and how much footage there is. We agree a deadline before I start, and if you need it sooner, a rush turnaround is possible for an extra fee.">To zależy od długości filmu i ilości materiału. Termin ustalamy przed rozpoczęciem pracy, a jeśli zależy Ci na czasie, ekspresowa realizacja jest możliwa za dopłatą.</p>
         </details>
         <details data-reveal>
           <summary data-pl="Korzystasz z AI?" data-en="Do you use AI?">Korzystasz z AI?</summary>

@@ -491,20 +491,51 @@
   }
   .trial h3{ font-size:clamp(22px, 2.2vw, 28px); }
   .trial p{ margin-top:8px; max-width:58ch; font-size:16px; color:rgba(255,255,255,.74); }
-  .prices{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
-  .price{ padding:36px 40px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
-  .price h3{ font-size:26px; font-weight:600; }
-  .price-sub{ margin-top:6px; font-size:15px; color:var(--ink-2); }
-  .price ul{ list-style:none; margin-top:24px; }
-  .price li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:14px 0; border-top:1px solid var(--line); }
-  .price li span{ color:var(--ink-2); }
-  .price li strong{ font-weight:680; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .extras{
-    margin-top:24px; padding:32px 40px; border-radius:24px; border:1px solid var(--line);
-    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px 32px;
+  .quote-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:24px; align-items:start; }
+  .quote-side{ display:grid; gap:24px; }
+  .quote-side .trial{ grid-template-columns:minmax(0,1fr); margin:0; padding:32px; gap:14px; }
+  .quote-side .trial .trial-num{ font-size:clamp(64px, 6.4vw, 92px); }
+
+  /* What shapes the quote: one timeline track per factor, each clip stretching and shrinking */
+  .factors{ padding:34px 36px 20px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
+  .factors h3, .how h3{ font-size:22px; letter-spacing:-.03em; }
+  .factors ol{ list-style:none; margin-top:18px; }
+  .factor{
+    display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,.8fr); align-items:center; gap:6px 18px;
+    padding:18px 0; border-top:1px solid var(--line);
   }
-  .extra strong{ display:block; font-size:24px; font-weight:600; color:var(--teal-deep); font-variant-numeric:tabular-nums; }
-  .extra span{ display:block; margin-top:4px; font-size:14.5px; line-height:1.45; color:var(--ink-2); }
+  .factor-tag{
+    display:grid; place-items:center; height:30px; border-radius:7px;
+    background:var(--ink); color:#fff; font-size:12px; font-weight:600; letter-spacing:.02em;
+  }
+  .factor h4{ font-size:17px; font-weight:600; letter-spacing:-.02em; }
+  .factor p{ margin-top:2px; font-size:14.5px; line-height:1.45; color:var(--ink-2); }
+  .factor-lane{ position:relative; height:30px; border-radius:7px; background:var(--teal-wash); overflow:hidden; }
+  .factor-clip{
+    position:absolute; left:0; top:0; bottom:0; width:var(--b); border-radius:7px;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.14) 0 6px, transparent 6px 14px), var(--teal-deep);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .factor-clip.is-amber{ background:repeating-linear-gradient(115deg, rgba(255,255,255,.2) 0 6px, transparent 6px 14px), var(--amber); }
+  @media (prefers-reduced-motion: no-preference){
+    .factor-clip{ animation:vary var(--d) cubic-bezier(.45,0,.25,1) infinite alternate; animation-delay:var(--o, 0s); }
+  }
+  @keyframes vary{ from{ width:var(--a); } to{ width:var(--b); } }
+  .factors-note{ padding:16px 0 6px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-3); }
+
+  .how{ padding:32px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
+  .how ol{ list-style:none; margin-top:18px; display:grid; gap:16px; }
+  .how li{ display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 14px; }
+  .how-n{
+    grid-row:1 / span 2; display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line-2); font-size:14px; font-weight:600;
+  }
+  .how h4{ font-size:16.5px; font-weight:600; letter-spacing:-.02em; line-height:32px; }
+  .how p{ font-size:14.5px; line-height:1.45; color:var(--ink-2); }
+  .how-extra{ list-style:none; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); display:grid; gap:8px; }
+  .how-extra li{ display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:var(--ink-2); }
+  .how-extra svg{ flex:none; width:18px; height:18px; margin-top:2px; color:var(--teal-deep); }
+  .how .btn{ margin-top:24px; width:100%; }
 
   /* ---------- Testimonial + about ---------- */
   .quote{ max-width:980px; }
@@ -729,7 +760,7 @@
     .step-n{ grid-row:1 / span 2; }
     .step h3{ grid-column:2; margin-top:8px; }
     .step p{ grid-column:2; }
-    .extras{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .quote-grid{ grid-template-columns:minmax(0,1fr); }
     .about{ grid-template-columns:minmax(0,1fr); }
     .portrait{ position:relative; top:auto; max-width:420px; }
     .faq{ grid-template-columns:minmax(0,1fr); }
@@ -784,9 +815,10 @@
     .row-4{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
     .work-over{ left:18px; right:18px; bottom:16px; }
     .trial{ grid-template-columns:minmax(0,1fr); padding:28px; }
-    .prices{ grid-template-columns:minmax(0,1fr); }
-    .price{ padding:28px; }
-    .extras{ padding:26px; }
+    .factors{ padding:26px 22px 14px; }
+    .factor{ grid-template-columns:44px minmax(0,1fr); }
+    .factor-lane{ grid-column:2; height:22px; }
+    .how{ padding:26px 22px; }
     .promises{ grid-template-columns:minmax(0,1fr); }
     .form{ padding:24px; }
     .foot-row{ flex-direction:column-reverse; align-items:flex-start; }
@@ -1051,52 +1083,89 @@
 <section class="section" id="cennik">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec-title" data-words="rise">Pricing</h2>
-      <p data-reveal>Indicative rates - the exact quote depends on scope, length and turnaround time.</p>
+      <h2 class="sec-title" data-words="rise">Priced for your project</h2>
+      <p data-reveal>There's no fixed price list, because no two films are alike. Every quote is put together for the project in front of me, depending on how complex it is.</p>
     </div>
-    <div class="trial" data-reveal>
-      <p class="trial-num" aria-hidden="true">-50%</p>
-      <div>
-        <h3>Your first edit at half price</h3>
-        <p>I charge half my rate for your first project - a low-risk way for both of us to see whether the style and the way we work together are a good fit.</p>
+    <div class="quote-grid">
+      <div class="factors" data-reveal>
+        <h3>What shapes the quote</h3>
+        <ol>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">V1</span>
+            <div>
+              <h4>Length of the film</h4>
+              <p>From a short reel to a 40-minute YouTube video.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:18%; --b:94%; --d:5.2s; --o:-1.1s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">SRC</span>
+            <div>
+              <h4>Amount of footage</h4>
+              <p>How many hours of raw footage need watching and shaping into a story.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:22%; --b:86%; --d:6.4s; --o:-3.2s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">FX</span>
+            <div>
+              <h4>Graphics &amp; animation</h4>
+              <p>Titles, maps, graphics and simple 3D animation.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:10%; --b:72%; --d:4.6s; --o:-2.4s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">A1</span>
+            <div>
+              <h4>Sound &amp; colour</h4>
+              <p>Audio clean-up, sound design and colour grading.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip" style="--a:30%; --b:88%; --d:5.8s; --o:-4.1s"></span></span>
+          </li>
+          <li class="factor" data-reveal>
+            <span class="factor-tag" aria-hidden="true">TC</span>
+            <div>
+              <h4>Turnaround</h4>
+              <p>A standard schedule or a rush job.</p>
+            </div>
+            <span class="factor-lane" aria-hidden="true"><span class="factor-clip is-amber" style="--a:26%; --b:78%; --d:4.2s; --o:-0.6s"></span></span>
+          </li>
+        </ol>
+        <p class="factors-note">The more tracks on the timeline, the more work - simple as that.</p>
       </div>
-    </div>
-    <div class="prices">
-      <div class="price" data-reveal>
-        <h3>Long form</h3>
-        <p class="price-sub">YouTube, 15-40 min - editing, colour grading, sound, titles</p>
-        <ul>
-          <li><span>Up to 15 min</span><strong>£150-220</strong></li>
-          <li><span>15-25 min</span><strong>£220-320</strong></li>
-          <li><span>25-40 min</span><strong>£320-450</strong></li>
-        </ul>
-      </div>
-      <div class="price" data-reveal>
-        <h3>Short form</h3>
-        <p class="price-sub">Reels / Shorts, 15-90 sec</p>
-        <ul>
-          <li><span>Single edit</span><strong>£35-60</strong></li>
-          <li><span>Package of 10 shorts / month</span><strong>£300-450</strong></li>
-          <li><span>Repurposed from long-form</span><strong>£25-40</strong></li>
-        </ul>
-      </div>
-    </div>
-    <div class="extras" data-reveal>
-      <div class="extra">
-        <strong>10-15%</strong>
-        <span>discount for recurring clients (e.g. 4 videos/month)</span>
-      </div>
-      <div class="extra">
-        <strong>+25-30%</strong>
-        <span>for a rush turnaround</span>
-      </div>
-      <div class="extra">
-        <strong>3 rounds</strong>
-        <span>of revisions included in the price - long and short form</span>
-      </div>
-      <div class="extra">
-        <strong>£25-35/h</strong>
-        <span>for extra revision rounds beyond those included</span>
+      <div class="quote-side">
+        <div class="trial" data-reveal>
+          <p class="trial-num" aria-hidden="true">-50%</p>
+          <div>
+            <h3>Your first edit at half price</h3>
+            <p>I charge half my rate for your first project - a low-risk way for both of us to see whether the style and the way we work together are a good fit.</p>
+          </div>
+        </div>
+        <div class="how" data-reveal>
+          <h3>How you get a quote</h3>
+          <ol>
+          <li>
+            <span class="how-n" aria-hidden="true">1</span>
+            <h4>Tell me about the project</h4>
+            <p>Length, footage, deadline and what the film is for.</p>
+          </li>
+          <li>
+            <span class="how-n" aria-hidden="true">2</span>
+            <h4>I look at the footage</h4>
+            <p>If needed, I ask a few questions or for a sample of the footage.</p>
+          </li>
+          <li>
+            <span class="how-n" aria-hidden="true">3</span>
+            <h4>You get a quote</h4>
+            <p>A clear price and deadline before I start.</p>
+          </li>
+          </ol>
+          <ul class="how-extra">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3 rounds of revisions always included</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A lower rate for ongoing work</span></li>
+          </ul>
+          <a class="btn btn-ink" href="#contact">Ask for a quote</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1164,7 +1233,7 @@
         </details>
         <details data-reveal>
           <summary>How many revisions are included?</summary>
-          <p>Three rounds of revisions come with every long- and short-form project. If you need more, extra rounds are billed at £25-35 an hour.</p>
+          <p>Three rounds of revisions come with every long- and short-form project. If you need more, extra rounds are quoted separately.</p>
         </details>
         <details data-reveal>
           <summary>Do you handle colour grading and sound too?</summary>
@@ -1176,7 +1245,7 @@
         </details>
         <details data-reveal>
           <summary>How long does an edit take?</summary>
-          <p>It depends on the length of the film and how much footage there is. We agree a deadline before I start, and if you need it sooner, a rush turnaround costs 25-30% extra.</p>
+          <p>It depends on the length of the film and how much footage there is. We agree a deadline before I start, and if you need it sooner, a rush turnaround is possible for an extra fee.</p>
         </details>
         <details data-reveal>
           <summary>Do you use AI?</summary>

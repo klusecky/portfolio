@@ -634,17 +634,21 @@
   .form-status.error{ color:#A33A2A; }
 
   /* ---------- Footer ---------- */
-  /* End credits: they roll up with the scroll and come to rest in the middle at the very bottom */
+  /* End credits: a short window where the credits roll on a loop */
   .foot{
     margin:0 var(--gutter); border-radius:32px 32px 0 0;
     background:var(--cine); color:var(--cine-ink); padding-bottom:28px;
   }
   .credits{
-    position:relative; height:max(560px, 86vh); overflow:hidden;
-    -webkit-mask-image:linear-gradient(transparent, #000 12%, #000 88%, transparent);
-    mask-image:linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    position:relative; height:clamp(300px, 44vh, 420px); overflow:hidden;
+    -webkit-mask-image:linear-gradient(transparent, #000 22%, #000 78%, transparent);
+    mask-image:linear-gradient(transparent, #000 22%, #000 78%, transparent);
   }
-  .credits-roll{ position:absolute; left:0; right:0; top:0; padding:0 var(--gutter); text-align:center; will-change:transform; }
+  .credits-roll{ position:absolute; left:0; right:0; top:0; padding:0 var(--gutter); text-align:center; }
+  .credits-copy{ padding:clamp(120px, 16vh, 160px) 0 0; }
+  .credits-roll.is-looping{ animation:credits var(--dur, 30s) linear infinite; will-change:transform; }
+  .credits:hover .credits-roll{ animation-play-state:paused; }
+  @keyframes credits{ to{ transform:translateY(-50%); } }
   .credits-film{ font-size:clamp(34px, 4.6vw, 64px); font-weight:600; letter-spacing:-.045em; line-height:1; }
   .credits-by{ margin-top:14px; font-size:15px; color:var(--cine-dim); }
   .credits dl{ margin-top:clamp(40px, 6vh, 64px); display:grid; gap:16px; }
@@ -749,6 +753,7 @@
     html{ scroll-behavior:auto; }
     .credits{ height:auto; padding:96px 0 72px; -webkit-mask-image:none; mask-image:none; }
     .credits-roll{ position:static; }
+    .credits-copy{ padding:0; }
     .hero h1 .w{ animation:none; }
     *, *::before, *::after{ transition-duration:.01ms !important; }
   }
@@ -1297,6 +1302,7 @@
 <footer class="foot">
   <div class="credits" id="credits">
     <div class="credits-roll" id="credits-roll">
+      <div class="credits-copy">
       <p class="credits-film">Cuts that make a difference</p>
       <p class="credits-by">a website directed by Krzysztof Chruślicki</p>
       <dl>
@@ -1309,6 +1315,7 @@
           <div><dt>Location</dt><dd>Barnstaple, North Devon</dd></div>
       </dl>
       <p class="credits-note">No clips were harmed in the making of this edit.</p>
+      </div>
     </div>
   </div>
   <div class="wrap">
@@ -2025,24 +2032,16 @@
     logosRun.classList.add('is-looping');
   }
 
-  /* ---------- End credits roll with the scroll ---------- */
-  const credits = document.getElementById('credits');
+  /* ---------- End credits loop: a hidden second copy follows the first ---------- */
   const creditsRoll = document.getElementById('credits-roll');
-  if (credits && !reducedMotion) {
-    const rollCredits = () => {
-      const vh = window.innerHeight || 1;
-      const foot = credits.parentElement.getBoundingClientRect();
-      // 0 when the footer peeks in, 1 at the very bottom of the page.
-      const p = clamp01((vh - foot.top) / Math.max(1, foot.height));
-      const box = credits.clientHeight;
-      const roll = creditsRoll.offsetHeight;
-      const start = box * 0.95;
-      const end = Math.max((box - roll) / 2, box * 0.13);
-      creditsRoll.style.transform = 'translate3d(0,' + (start + (end - start) * (1 - Math.pow(1 - p, 2))).toFixed(1) + 'px,0)';
-    };
-    window.addEventListener('scroll', () => requestAnimationFrame(rollCredits), { passive: true });
-    window.addEventListener('resize', rollCredits);
-    rollCredits();
+  if (creditsRoll && !reducedMotion) {
+    const copy = creditsRoll.querySelector('.credits-copy');
+    const twin = copy.cloneNode(true);
+    twin.setAttribute('aria-hidden', 'true');
+    creditsRoll.append(twin);
+    // About 28 px per second, whatever the length of the credits.
+    creditsRoll.style.setProperty('--dur', Math.round(copy.offsetHeight / 28) + 's');
+    creditsRoll.classList.add('is-looping');
   }
 
   /* ---------- Clock: my local time in the UK, as a running timecode ---------- */

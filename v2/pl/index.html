@@ -199,7 +199,7 @@
   a{ color:inherit; }
   button{ font:inherit; color:inherit; }
   :focus-visible{ outline:2px solid var(--teal-deep); outline-offset:3px; }
-  .cinema :focus-visible, .trial :focus-visible{ outline-color:var(--teal); }
+  .cinema :focus-visible{ outline-color:var(--teal); }
   .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--gutter); }
   section[id], .about[id]{ scroll-margin-top:96px; }
   .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -479,22 +479,8 @@
   .promise p{ margin-top:4px; font-size:15px; color:var(--ink-2); }
 
   /* ---------- Pricing ---------- */
-  .trial{
-    display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:12px 40px;
-    margin-bottom:24px; padding:34px 40px; border-radius:24px;
-    background:var(--ink); color:#fff;
-  }
-  .trial .trial-num{ margin:0; max-width:none;
-    font-size:clamp(64px, 8vw, 108px); font-weight:600;
-    line-height:.85; letter-spacing:-.045em; color:var(--teal);
-    font-variant-numeric:tabular-nums;
-  }
-  .trial h3{ font-size:clamp(22px, 2.2vw, 28px); }
-  .trial p{ margin-top:8px; max-width:58ch; font-size:16px; color:rgba(255,255,255,.74); }
   .quote-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:24px; align-items:start; }
   .quote-side{ display:grid; gap:24px; }
-  .quote-side .trial{ grid-template-columns:minmax(0,1fr); margin:0; padding:32px; gap:14px; }
-  .quote-side .trial .trial-num{ font-size:clamp(64px, 6.4vw, 92px); }
 
   /* What shapes the quote: one timeline track per factor, each clip stretching and shrinking */
   .factors{ padding:34px 36px 20px; border-radius:24px; background:var(--surface); border:1px solid var(--line); }
@@ -814,7 +800,6 @@
     .row-2 > *, .row-3 > *{ scroll-snap-align:start; }
     .row-4{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
     .work-over{ left:18px; right:18px; bottom:16px; }
-    .trial{ grid-template-columns:minmax(0,1fr); padding:28px; }
     .factors{ padding:26px 22px 14px; }
     .factor{ grid-template-columns:44px minmax(0,1fr); }
     .factor-lane{ grid-column:2; height:22px; }
@@ -1134,13 +1119,6 @@
         <p class="factors-note">Im więcej ścieżek na osi czasu, tym więcej pracy - prosto i przejrzyście.</p>
       </div>
       <div class="quote-side">
-        <div class="trial" data-reveal>
-          <p class="trial-num" aria-hidden="true">-50%</p>
-          <div>
-            <h3>Pierwszy montaż za pół ceny</h3>
-            <p>Pierwszy projekt rozliczam za pół stawki - to bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl i nasza współpraca Ci pasują.</p>
-          </div>
-        </div>
         <div class="how" data-reveal>
           <h3>Jak dostajesz wycenę</h3>
           <ol>
@@ -1226,10 +1204,6 @@
         <details data-reveal>
           <summary>Jak w praktyce wygląda praca zdalna?</summary>
           <p>Wrzucasz surowy materiał na dowolny dysk w chmurze, bez ograniczeń formatu i wielkości. Wersje robocze dostajesz z watermarkiem, gotowe do obejrzenia i komentowania, a finalny plik 4K wraca tą samą drogą. Pracuję w brytyjskim czasie (godzinę za Polską) i bez problemu dopasowuję się do klientów z innych stref czasowych.</p>
-        </details>
-        <details data-reveal>
-          <summary>Jak działa pierwszy montaż za pół ceny?</summary>
-          <p>Pierwszy projekt rozliczam za połowę mojej zwykłej stawki. To bezpieczny sposób, żebyśmy oboje sprawdzili, czy mój styl montażu i nasza współpraca Ci pasują, zanim zdecydujesz się na więcej.</p>
         </details>
         <details data-reveal>
           <summary>Ile poprawek jest w cenie?</summary>

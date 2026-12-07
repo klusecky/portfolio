@@ -483,24 +483,42 @@
   .form-status.error{ color:#A33A2A; }
 
   /* ---------- Footer ---------- */
-  .foot{ padding-bottom:40px; }
-  .runtime{
-    padding-top:72px; border-top:1px solid var(--line-2);
-    display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px;
+  /* End credits: they roll up with the scroll and come to rest in the middle at the very bottom */
+  .foot{
+    margin:0 var(--gutter); border-radius:32px 32px 0 0;
+    background:var(--cine); color:var(--cine-ink); padding-bottom:28px;
   }
-  .runtime-tc{
-    font-size:clamp(76px, 15vw, 210px); font-weight:600;
-    letter-spacing:-.045em; line-height:.85; font-variant-numeric:tabular-nums;
+  .credits{
+    position:relative; height:max(560px, 86vh); overflow:hidden;
+    -webkit-mask-image:linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask-image:linear-gradient(transparent, #000 12%, #000 88%, transparent);
   }
-  .runtime-label{ max-width:16ch; font-size:17px; color:var(--ink-2); }
-  .foot-row{ margin-top:56px; display:flex; justify-content:space-between; align-items:center; gap:20px; font-size:14px; color:var(--ink-3); }
+  .credits-roll{ position:absolute; left:0; right:0; top:0; padding:0 var(--gutter); text-align:center; will-change:transform; }
+  .credits-film{ font-size:clamp(34px, 4.6vw, 64px); font-weight:600; letter-spacing:-.045em; line-height:1; }
+  .credits-by{ margin-top:14px; font-size:15px; color:var(--cine-dim); }
+  .credits dl{ margin-top:clamp(40px, 6vh, 64px); display:grid; gap:16px; }
+  .credits dl div{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:baseline; }
+  .credits dt{ text-align:right; font-size:14px; color:var(--cine-dim); }
+  .credits dd{ text-align:left; font-size:clamp(17px, 1.5vw, 20px); font-weight:600; letter-spacing:-.02em; }
+  .credits-note{ margin-top:clamp(40px, 6vh, 64px); font-size:14.5px; color:var(--cine-dim); font-style:italic; }
+  .foot-row{
+    margin-top:8px; padding-top:22px; border-top:1px solid var(--cine-line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px 24px;
+    font-size:14px; color:var(--cine-dim);
+  }
+  .clock{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .clock-tc{
+    padding:4px 9px; border-radius:7px; background:rgba(255,255,255,.06);
+    color:var(--amber); font-size:15px; font-weight:600; letter-spacing:.02em; font-variant-numeric:tabular-nums;
+  }
+  .foot-end{ display:flex; align-items:center; gap:18px; }
   .socials{ display:flex; gap:6px; }
   .socials a{
     display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
-    color:var(--ink-2); border:1px solid var(--line);
+    color:var(--cine-dim); border:1px solid var(--cine-line);
     transition:color .2s ease, border-color .2s ease;
   }
-  .socials a:hover{ color:var(--ink); border-color:var(--line-2); }
+  .socials a:hover{ color:#fff; border-color:rgba(255,255,255,.35); }
 
   /* ---------- Video player ---------- */
   .player{
@@ -578,6 +596,8 @@
   @keyframes rise{ from{ opacity:0; transform:translateY(18px); } }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
+    .credits{ height:auto; padding:96px 0 72px; -webkit-mask-image:none; mask-image:none; }
+    .credits-roll{ position:static; }
     .hero h1 .w{ animation:none; }
     *, *::before, *::after{ transition-duration:.01ms !important; }
   }
@@ -655,7 +675,11 @@
     .how{ padding:26px 22px; }
     .promises{ grid-template-columns:minmax(0,1fr); }
     .form{ padding:24px; }
-    .foot-row{ flex-direction:column-reverse; align-items:flex-start; }
+    .foot{ margin:0; border-radius:24px 24px 0 0; }
+    .credits dl div{ gap:14px; }
+    .credits dt{ font-size:12.5px; }
+    .foot-row{ flex-direction:column; align-items:flex-start; }
+    .foot-end{ width:100%; justify-content:space-between; }
     .lang-hint{ gap:10px; bottom:14px; font-size:13.5px; }
     .about-scene.is-pinned .about{ gap:22px; padding:74px 0 18px; }
     .about-scene.is-pinned .portrait{ width:88px; border-radius:14px; }
@@ -1120,20 +1144,39 @@
 </main>
 
 <footer class="foot">
+  <div class="credits" id="credits">
+    <div class="credits-roll" id="credits-roll">
+      <p class="credits-film" data-pl="Cięcia, które robią różnicę" data-en="Cuts that make a difference">Cięcia, które robią różnicę</p>
+      <p class="credits-by" data-pl="strona w reżyserii Krzysztofa Chruślickiego" data-en="a website directed by Krzysztof Chruślicki">strona w reżyserii Krzysztofa Chruślickiego</p>
+      <dl>
+          <div><dt data-pl="Montaż" data-en="Editing">Montaż</dt><dd>Krzysztof Chruślicki</dd></div>
+          <div><dt data-pl="Scenariusz i struktura" data-en="Story &amp; structure">Scenariusz i struktura</dt><dd>Krzysztof Chruślicki</dd></div>
+          <div><dt data-pl="Color grading" data-en="Colour grading">Color grading</dt><dd>Krzysztof Chruślicki</dd></div>
+          <div><dt data-pl="Dźwięk" data-en="Sound design">Dźwięk</dt><dd>Krzysztof Chruślicki</dd></div>
+          <div><dt data-pl="Grafika i animacje 3D" data-en="Graphics &amp; 3D animation">Grafika i animacje 3D</dt><dd>Krzysztof Chruślicki</dd></div>
+          <div><dt data-pl="Zmontowano w" data-en="Edited in">Zmontowano w</dt><dd data-pl="DaVinci Resolve" data-en="DaVinci Resolve">DaVinci Resolve</dd></div>
+          <div><dt data-pl="Lokalizacja" data-en="Location">Lokalizacja</dt><dd data-pl="Barnstaple, North Devon" data-en="Barnstaple, North Devon">Barnstaple, North Devon</dd></div>
+      </dl>
+      <p class="credits-note" data-pl="Żaden klip nie ucierpiał podczas montażu." data-en="No clips were harmed in the making of this edit.">Żaden klip nie ucierpiał podczas montażu.</p>
+    </div>
+  </div>
   <div class="wrap">
-    <p class="runtime" data-reveal>
-      <span class="runtime-tc">4:13:06</span>
-      <span class="runtime-label" data-pl="gotowego filmu na tej stronie" data-en="of finished film on this page">gotowego filmu na tej stronie</span>
-    </p>
     <div class="foot-row">
-      <span>© 2026 Krzysztof Chruślicki</span>
-      <div class="socials">
-        <a href="https://www.youtube.com/@chruslicki" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/krzysiekchruslicki" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-        </a>
+      <p class="clock">
+        <span data-pl="U mnie jest teraz" data-en="My time right now">U mnie jest teraz</span>
+        <span class="clock-tc" id="clock-tc">--:--:--:--</span>
+        <span id="clock-diff">Barnstaple, UK</span>
+      </p>
+      <div class="foot-end">
+        <span>© 2026 Krzysztof Chruślicki</span>
+        <div class="socials">
+          <a href="https://www.youtube.com/@chruslicki" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/krzysiekchruslicki" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -1849,6 +1892,60 @@
     copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
     logosRun.append(copy);
     logosRun.classList.add('is-looping');
+  }
+
+  /* ---------- End credits roll with the scroll ---------- */
+  const credits = document.getElementById('credits');
+  const creditsRoll = document.getElementById('credits-roll');
+  if (credits && !reducedMotion) {
+    const rollCredits = () => {
+      const vh = window.innerHeight || 1;
+      const foot = credits.parentElement.getBoundingClientRect();
+      // 0 when the footer peeks in, 1 at the very bottom of the page.
+      const p = clamp01((vh - foot.top) / Math.max(1, foot.height));
+      const box = credits.clientHeight;
+      const roll = creditsRoll.offsetHeight;
+      const start = box * 0.95;
+      const end = Math.max((box - roll) / 2, box * 0.13);
+      creditsRoll.style.transform = 'translate3d(0,' + (start + (end - start) * (1 - Math.pow(1 - p, 2))).toFixed(1) + 'px,0)';
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(rollCredits), { passive: true });
+    window.addEventListener('resize', rollCredits);
+    rollCredits();
+  }
+
+  /* ---------- Clock: my local time in the UK, as a running timecode ---------- */
+  const clockTc = document.getElementById('clock-tc');
+  const clockDiff = document.getElementById('clock-diff');
+  if (clockTc) {
+    const ukParts = (d) => {
+      const o = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+        .formatToParts(d).forEach((p) => { o[p.type] = p.value; });
+      return o;
+    };
+    const pl = document.documentElement.lang.startsWith('pl');
+    const now0 = new Date();
+    const uk = ukParts(now0);
+    const diffH = Math.round(((now0.getHours() * 60 + now0.getMinutes()) - (Number(uk.hour) % 24 * 60 + Number(uk.minute))) / 60);
+    const wrapDiff = ((diffH + 36) % 24) - 12;
+    if (wrapDiff !== 0) {
+      const sign = wrapDiff > 0 ? '+' : '-';
+      clockDiff.textContent = 'Barnstaple, UK (' + (pl ? 'u Ciebie ' : 'yours is ') + sign + Math.abs(wrapDiff) + 'h)';
+    }
+    let clockTimer = null;
+    const tickClock = () => {
+      const d = new Date();
+      const p = ukParts(d);
+      clockTc.textContent = (p.hour === '24' ? '00' : p.hour) + ':' + p.minute + ':' + p.second + ':' + String(Math.floor(d.getMilliseconds() / 40)).padStart(2, '0');
+    };
+    tickClock();
+    const run = (on) => {
+      clearInterval(clockTimer);
+      if (on) clockTimer = setInterval(tickClock, reducedMotion ? 1000 : 40);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => run(e.isIntersecting)).observe(clockTc);
+    else run(true);
   }
 
   /* ---------- Contact form ---------- */

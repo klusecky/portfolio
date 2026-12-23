@@ -20,13 +20,18 @@ const ROOT = __dirname;
 const SITE = 'https://www.chruslicki.com';
 
 const URLS = { en: `${SITE}/`, pl: `${SITE}/pl/` };
-const OG_IMAGE = `${SITE}/images/portrait2.jpg`;
+const PORTRAIT = `${SITE}/images/portrait2.jpg`;
+const OG_IMAGE = { en: `${SITE}/images/og-en.jpg`, pl: `${SITE}/images/og-pl.jpg` }; // 1200x630
+const FILMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'films.json'), 'utf8'));
+const CHANNELS = {
+  'Podróże Busem Przez Świat': 'https://www.youtube.com/@BusemPrzezSwiat'
+};
 const CONTACT_EMAIL = { en: 'hello@chruslicki.com', pl: 'kontakt@chruslicki.com' };
 
+// Only Krzysztof's own profiles. Client channels belong in CHANNELS, never here.
 const SAME_AS = [
   'https://www.youtube.com/@chruslicki',
-  'https://www.instagram.com/krzysiekchruslicki',
-  'https://www.youtube.com/@BusemPrzezSwiat'
+  'https://www.instagram.com/krzysiekchruslicki'
 ];
 
 const ADDRESS = {
@@ -42,19 +47,20 @@ const LANGS = {
     htmlLang: 'en-GB',
     ogLocale: 'en_GB',
     ogLocaleAlt: 'pl_PL',
-    title: 'YouTube & Instagram Video Editor | Krzysztof Chruślicki, UK',
+    title: 'Freelance YouTube Video Editor, UK | Krzysztof Chruślicki',
     description:
-      'Long-form video editing for YouTube and Instagram - story-first cuts, colour grading and sound in DaVinci Resolve. UK-based, working remotely worldwide.',
-    ogTitle: 'Krzysztof Chruślicki - Video Editor for YouTube & Instagram',
+      'Freelance video editor for YouTube and Instagram. Long-form travel, lifestyle and tutorial films with colour and sound in DaVinci Resolve. UK-based, remote.',
+    ogTitle: 'Krzysztof Chruślicki - Freelance YouTube Video Editor, UK',
     ogDescription:
       'Long-form video editing for YouTube and Instagram - story-first cuts, colour grading and sound in DaVinci Resolve. UK-based, working remotely.',
     imageAlt: 'Krzysztof Chruślicki, video editor',
     siteName: 'Krzysztof Chruślicki - Video Editor',
+    filmsName: 'Films edited by Krzysztof Chruślicki',
     toggleHref: '/pl/',
     toggleLang: 'pl',
     toggleLabel: 'PL',
     toggleAria: 'Zobacz polską wersję strony',
-    jobTitle: 'Video Editor',
+    jobTitle: 'Freelance Video Editor',
     personDescription:
       'Video editor specialising in long-form YouTube and Instagram content - editing, sound and colour grading in DaVinci Resolve. Based in Barnstaple, UK, working remotely with creators worldwide.',
     serviceName: 'Krzysztof Chruślicki - Video Editing',
@@ -73,14 +79,15 @@ const LANGS = {
     htmlLang: 'pl',
     ogLocale: 'pl_PL',
     ogLocaleAlt: 'en_GB',
-    title: 'Montażysta wideo YouTube i Instagram | Krzysztof Chruślicki',
+    title: 'Montażysta filmów na YouTube | Krzysztof Chruślicki',
     description:
-      'Montaż wideo dla YouTube i Instagrama - długie formy, color grading i dźwięk w DaVinci Resolve. Pracuję zdalnie z twórcami z Polski i zagranicy.',
+      'Montaż filmów na YouTube i Instagram: podróże, lifestyle i tutoriale, z color gradingiem i dźwiękiem w DaVinci Resolve. Pracuję zdalnie z twórcami z Polski.',
     ogTitle: 'Krzysztof Chruślicki - Montażysta wideo',
     ogDescription:
       'Montaż wideo dla YouTube i Instagrama - długie formy, color grading i dźwięk w DaVinci Resolve. Pracuję zdalnie.',
     imageAlt: 'Krzysztof Chruślicki, montażysta wideo',
     siteName: 'Krzysztof Chruślicki - Montażysta wideo',
+    filmsName: 'Filmy zmontowane przez Krzysztofa Chruślickiego',
     toggleHref: '/',
     toggleLang: 'en',
     toggleLabel: 'EN',
@@ -162,7 +169,60 @@ function assertCount(label, got, expected) {
   }
 }
 
+/* ---------- films (src/films.json) ---------- */
+
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const MIN_VIEWS = 20000; // smaller numbers would only distract from the work
+const SIZES = {
+  lead: '(max-width: 980px) 92vw, 700px',
+  row: '(max-width: 720px) 84vw, (max-width: 980px) 45vw, 280px',
+  more: '(max-width: 720px) 84vw, 380px'
+};
+
+function filmCard(f, lang) {
+  const t = f[lang];
+  const img = `images/films/${f.id}`;
+  const wide = f.id === 'SdUdk4R4wNQ' ? 640 : 960; // YouTube has no larger thumbnail for this one
+  const large = f.place === 'lead' ? `, ${img}-1280.webp 1280w` : '';
+  const views = f.views >= MIN_VIEWS ? `<span class="chip chip-views">${EYE}${Math.floor(f.views / 1000)}K</span>` : '';
+  const text = `<h3 class="work-title">${esc(t.title)}</h3><span class="work-desc">${esc(t.desc)}</span><span class="work-chan">${esc(f.channel)}</span>`;
+  return `<a data-reveal class="work-card${f.place === 'lead' ? ' is-lead' : ''}" href="https://www.youtube.com/watch?v=${f.id}" target="_blank" rel="noopener" data-yt="${f.id}" data-dur="${f.dur}">
+          <span class="work-thumb"><img src="${img}-480.webp" srcset="${img}-480.webp 480w, ${img}-960.webp ${wide}w${large}" sizes="${SIZES[f.place]}" width="480" height="270" alt="" loading="lazy" decoding="async">${views}<span class="chip chip-dur">${f.dur}</span></span>
+          ${f.place === 'lead' ? `<div>${text}</div>` : text}
+        </a>`;
+}
+
+function renderFilms(html, lang) {
+  return html.replace(/<!-- films:(\w+) -->/g, (_m, place) => {
+    const list = FILMS.filter((f) => f.place === place);
+    if (!list.length) throw new Error(`No films for "${place}"`);
+    return list.map((f) => filmCard(f, lang)).join('\n        ');
+  });
+}
+
 /* ---------- head + structured data ---------- */
+
+// The channel published the film; Krzysztof is credited as its editor.
+function filmData(f, lang) {
+  const channel = { '@type': 'Organization', name: f.channel };
+  if (CHANNELS[f.channel]) channel.url = CHANNELS[f.channel];
+  const [min, sec] = f.dur.split(':').map(Number);
+  const data = {
+    '@type': 'VideoObject',
+    name: f[lang].title,
+    description: f[lang].desc,
+    thumbnailUrl: `${SITE}/images/films/${f.id}-960.webp`,
+    uploadDate: f.date,
+    duration: `PT${min}M${sec}S`,
+    url: `https://www.youtube.com/watch?v=${f.id}`,
+    embedUrl: `https://www.youtube.com/embed/${f.id}`,
+    inLanguage: 'pl',
+    publisher: channel,
+    editor: { '@id': `${SITE}/#person` }
+  };
+  if (f.original !== f[lang].title) data.alternateName = f.original;
+  return data;
+}
 
 function buildStructuredData(lang) {
   const cfg = LANGS[lang];
@@ -173,29 +233,27 @@ function buildStructuredData(lang) {
         '@type': 'Person',
         '@id': `${SITE}/#person`,
         name: 'Krzysztof Chruślicki',
-        url: URLS[lang],
-        image: OG_IMAGE,
+        url: URLS.en,
+        image: PORTRAIT,
         jobTitle: cfg.jobTitle,
         description: cfg.personDescription,
         email: `mailto:${CONTACT_EMAIL[lang]}`,
         address: ADDRESS,
         knowsLanguage: ['en', 'pl'],
-        knowsAbout: ['Video Editing', 'Colour Grading', 'DaVinci Resolve', 'Sound Design', 'YouTube Content'],
+        knowsAbout: ['Video editing', 'Long-form YouTube videos', 'Travel films', 'Colour grading', 'Sound design', 'DaVinci Resolve', 'Fusion', 'Fairlight', 'Blender'],
         sameAs: SAME_AS
       },
       {
         '@type': 'ProfessionalService',
         '@id': `${SITE}/#service`,
         name: cfg.serviceName,
-        url: URLS[lang],
-        image: OG_IMAGE,
+        url: URLS.en,
+        image: PORTRAIT,
         description: cfg.personDescription,
-        provider: { '@id': `${SITE}/#person` },
         founder: { '@id': `${SITE}/#person` },
         serviceType: lang === 'en' ? 'Video editing' : 'Montaż wideo',
         address: ADDRESS,
         email: `mailto:${CONTACT_EMAIL[lang]}`,
-        priceRange: '££',
         availableLanguage: ['English', 'Polish'],
         areaServed: [
           { '@type': 'Country', name: 'United Kingdom' },
@@ -221,6 +279,24 @@ function buildStructuredData(lang) {
         name: cfg.siteName,
         inLanguage: cfg.htmlLang,
         publisher: { '@id': `${SITE}/#person` }
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${URLS[lang]}#webpage`,
+        url: URLS[lang],
+        name: cfg.title,
+        description: cfg.description,
+        inLanguage: cfg.htmlLang,
+        isPartOf: { '@id': `${URLS[lang]}#website` },
+        about: { '@id': `${SITE}/#person` },
+        mainEntity: { '@id': `${URLS[lang]}#films` }
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${URLS[lang]}#films`,
+        name: cfg.filmsName,
+        numberOfItems: FILMS.length,
+        itemListElement: FILMS.map((f, i) => ({ '@type': 'ListItem', position: i + 1, item: filmData(f, lang) }))
       }
     ]
   };
@@ -244,7 +320,9 @@ ${target.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<li
 <meta property="og:url" content="${URLS[lang]}">
 <meta property="og:title" content="${esc(cfg.ogTitle)}">
 <meta property="og:description" content="${esc(cfg.ogDescription)}">
-<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image" content="${OG_IMAGE[lang]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(cfg.imageAlt)}">
 <meta property="og:locale" content="${cfg.ogLocale}">
 <meta property="og:locale:alternate" content="${cfg.ogLocaleAlt}">
@@ -252,7 +330,7 @@ ${target.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<li
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(cfg.ogTitle)}">
 <meta name="twitter:description" content="${esc(cfg.ogDescription)}">
-<meta name="twitter:image" content="${OG_IMAGE}">
+<meta name="twitter:image" content="${OG_IMAGE[lang]}">
 <meta name="twitter:image:alt" content="${esc(cfg.imageAlt)}">
 
 <script type="application/ld+json">
@@ -305,6 +383,8 @@ function build(lang, target) {
   // Drop the translation attributes - both languages now live at their own URL.
   html = html.replace(/\s+data-(pl|en)(-[a-z]+)?="[^"]*"/g, '');
 
+  html = renderFilms(html, lang);
+
   // Document language
   html = html.replace(/<html lang="[^"]*">/, `<html lang="${cfg.htmlLang}">`);
 
@@ -355,8 +435,6 @@ function buildSitemap() {
     <xhtml:link rel="alternate" hreflang="pl" href="${URLS.pl}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${URLS.en}"/>
     <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${lang === 'en' ? '1.0' : '0.9'}</priority>
   </url>`;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -370,6 +448,36 @@ ${entry('pl')}
   console.log('  sitemap.xml');
 }
 
+// A plain-text summary for AI assistants that look for one. Google ignores it.
+function buildLlms() {
+  const c = LANGS.en;
+  const film = (f) => `- [${f.en.title}](https://www.youtube.com/watch?v=${f.id}): ${f.en.desc} ${f.dur} min, published by ${f.channel}, in Polish.`;
+  const txt = `# Krzysztof Chruślicki - freelance video editor
+
+> ${c.personDescription}
+
+- Services: ${c.offers.map((o) => `${o.name.toLowerCase()} (${o.description.replace(/\.$/, '')})`).join('; ')}.
+- Pricing: quoted per project, agreed together with the deadline before work starts. Three rounds of revisions included.
+- Languages: English and Polish.
+- Contact: ${CONTACT_EMAIL.en}, or the form at ${URLS.en}#contact
+
+## Pages
+
+- [English](${URLS.en})
+- [Polski](${URLS.pl})
+
+## Films he edited for client channels
+
+${FILMS.map(film).join('\n')}
+
+## Client testimonial
+
+"A great artist, punctual, creative, with his own ideas and an open mind to new skills. The best editor we have worked with in the last 15 years." - Podróże Busem Przez Świat, a YouTube travel channel and client.
+`;
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), txt, 'utf8');
+  console.log('  llms.txt');
+}
+
 const TARGETS = [
   { template: 'src/template.html', base: '', outDir: [], noindex: false }
 ];
@@ -381,4 +489,5 @@ for (const target of TARGETS) {
   build('pl', target);
 }
 buildSitemap();
+buildLlms();
 console.log('Done.');

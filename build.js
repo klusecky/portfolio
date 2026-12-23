@@ -333,6 +333,7 @@ function build(lang, target) {
 
   // Absolute asset paths so /pl/ resolves them correctly too.
   html = html.replace(/(src|href)="(images\/|favicon\.svg)/g, '$1="/$2');
+  html = html.replace(/srcset="[^"]*"/g, (m) => m.replace(/(["\s])images\//g, '$1/images/'));
 
   if (/data-(pl|en)[-"=]/.test(html)) throw new Error('Leftover translation attributes in output');
   if (/currentLang/.test(html)) throw new Error('Leftover currentLang reference in output');
